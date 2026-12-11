@@ -1,0 +1,24 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/2x3h4w_g5u2zm.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[97367,["$3"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$3"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$3"],"$10"]
+12:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"container-narrow","children":[["$","header",null,{"className":"page-head","children":[["$","h1",null,{"children":"문의하기"}],["$","p",null,{"className":"lead","children":"계산 오류 제보, 필요한 계산기 제안, 광고·제휴 문의 모두 환영해요."}]]}],["$","article",null,{"className":"panel prose text-page","children":[["$","p",null,{"children":["이메일: ",["$","a",null,{"href":"mailto:paikincome@gmail.com","children":["$","strong",null,{"children":"paikincome@gmail.com"}]}]]}],["$","p",null,{"children":"계산 오류를 알려 주실 때는 어떤 계산기에서, 어떤 값을 넣었을 때, 어떤 결과가 나왔는지 함께 적어 주시면 빠르게 확인할 수 있어요."}],["$","p",null,{"className":"tiny","children":"보내 주신 이메일 주소와 내용은 답변 목적으로만 사용하고, 처리 후 지체 없이 삭제합니다."}]]}]]}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$8"}}]]
+1:[["children",{"s":"contact","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#171b23","media":"(prefers-color-scheme: dark)"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"문의하기 | util4u"}],["$","meta","1",{"name":"description","content":"util4u 계산 오류 제보, 계산기 제안, 제휴 문의는 이메일로 보내 주세요."}],["$","link","2",{"rel":"canonical","href":"https://util4u.kr/contact/"}],["$","meta","3",{"name":"format-detection","content":"telephone=no"}],["$","meta","4",{"property":"og:title","content":"문의하기 | util4u"}],["$","meta","5",{"property":"og:description","content":"util4u 계산 오류 제보, 계산기 제안, 제휴 문의는 이메일로 보내 주세요."}],["$","meta","6",{"property":"og:site_name","content":"util4u"}],["$","meta","7",{"property":"og:locale","content":"ko_KR"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"문의하기 | util4u"}],["$","meta","11",{"name":"twitter:description","content":"util4u 계산 오류 제보, 계산기 제안, 제휴 문의는 이메일로 보내 주세요."}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.2_210nif-7kad.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","13",{}]]}]}],null]}],null]}],"p":"$@13","v":null,"s":"$8"}},"u":"$@14","b":"UvMfMcKIMocpiq5vc30sG"}
+c:null
+14:true
+8:300
+8:C
+6:"$undefined"
+13:"$undefined"
+d:"$undefined"

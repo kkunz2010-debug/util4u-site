@@ -1,0 +1,24 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/2x3h4w_g5u2zm.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[97367,["$3"],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$3"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$3"],"$10"]
+12:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"container-narrow","children":[["$","header",null,{"className":"page-head","children":[["$","h1",null,{"children":"util4u 소개"}],["$","p",null,{"className":"lead","children":"정확하고 깨끗한 생활 계산기"}]]}],["$","article",null,{"className":"panel prose text-page","children":[["$","h2",null,{"className":"section-title","children":"이런 마음으로 만들어요"}],["$","ul",null,{"children":[["$","li",null,{"children":[["$","strong",null,{"children":"정확하게"}]," — 세율과 요율은 국세청·국민건강보험공단 등 공식 자료를 기준으로 하고, 모든 계산기에 출처와 검증 날짜를 적어 둡니다. 법이 바뀌면 바로 고칩니다."]}],["$","li",null,{"children":[["$","strong",null,{"children":"쉽게"}]," — 숫자만 보여 드리지 않고 “그래서 얼마를 더 받는지”, “언제 무엇이 바뀌는지”까지 풀어 드립니다."]}],["$","li",null,{"children":[["$","strong",null,{"children":"깔끔하게"}]," — 설치·회원가입이 필요 없고, 자극적인 광고를 넣지 않습니다."]}],["$","li",null,{"children":[["$","strong",null,{"children":"안전하게"}]," — 계산기에 입력하신 금액과 날짜는 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다."]}]]}],["$","h2",null,{"className":"section-title","style":{"marginTop":20},"children":"의견을 기다려요"}],["$","p",null,{"children":["틀린 계산, 필요한 계산기, 불편한 점이 있으면 ",["$","a",null,{"href":"mailto:paikincome@gmail.com","children":"paikincome@gmail.com"}]," 으로 알려 주세요."]}]]}]]}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$8"}}]]
+1:[["children",{"s":"about","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#171b23","media":"(prefers-color-scheme: dark)"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"util4u 소개 | util4u"}],["$","meta","1",{"name":"description","content":"util4u는 한국인의 돈·날짜·생활 계산을 공식 기준으로 정확하게, 광고는 깔끔하게 제공하는 무료 계산기 사이트입니다."}],["$","link","2",{"rel":"canonical","href":"https://util4u.kr/about/"}],["$","meta","3",{"name":"format-detection","content":"telephone=no"}],["$","meta","4",{"property":"og:title","content":"util4u 소개 | util4u"}],["$","meta","5",{"property":"og:description","content":"util4u는 한국인의 돈·날짜·생활 계산을 공식 기준으로 정확하게, 광고는 깔끔하게 제공하는 무료 계산기 사이트입니다."}],["$","meta","6",{"property":"og:site_name","content":"util4u"}],["$","meta","7",{"property":"og:locale","content":"ko_KR"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"util4u 소개 | util4u"}],["$","meta","11",{"name":"twitter:description","content":"util4u는 한국인의 돈·날짜·생활 계산을 공식 기준으로 정확하게, 광고는 깔끔하게 제공하는 무료 계산기 사이트입니다."}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.2_210nif-7kad.svg","sizes":"any","type":"image/svg+xml"}],["$","$L12","13",{}]]}]}],null]}],null]}],"p":"$@13","v":null,"s":"$8"}},"u":"$@14","b":"UvMfMcKIMocpiq5vc30sG"}
+c:null
+14:true
+8:300
+8:C
+6:"$undefined"
+13:"$undefined"
+d:"$undefined"
