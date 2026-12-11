@@ -1,0 +1,50 @@
+/**
+ * 계산기 메타 목록 (서버·클라이언트 공용, 가벼운 데이터만).
+ * 새 계산기 추가 절차:
+ *   1) src/calculators/<slug>/meta.ts + Calculator.tsx 작성
+ *   2) 여기 CALCULATORS 배열에 meta 추가
+ *   3) components.tsx 에 컴포넌트 등록
+ *   4) 계산 로직은 src/lib/calc/ 에 두고 테스트 작성
+ */
+import { meta as dday } from "./dday/meta";
+import { meta as freelancerTax } from "./freelancer-tax/meta";
+import { meta as koreanAge } from "./korean-age/meta";
+import { meta as salary } from "./salary/meta";
+import { meta as insurance } from "./insurance/meta";
+import { meta as hourlyWage } from "./hourly-wage/meta";
+import { meta as severance } from "./severance/meta";
+import { meta as annualLeave } from "./annual-leave/meta";
+import { meta as vat } from "./vat/meta";
+import { meta as loan } from "./loan/meta";
+import { meta as savings } from "./savings/meta";
+import { meta as brokerage } from "./brokerage/meta";
+import { meta as area } from "./area/meta";
+import { meta as bmi } from "./bmi/meta";
+import { meta as percent } from "./percent/meta";
+import { meta as charCount } from "./char-count/meta";
+import type { CalculatorMeta } from "./types";
+
+export const CALCULATORS: CalculatorMeta[] = [
+  salary, insurance, hourlyWage, severance, annualLeave,
+  freelancerTax, vat,
+  loan, savings,
+  brokerage, area,
+  dday, koreanAge, bmi,
+  percent, charCount,
+];
+
+export function getCalculator(category: string, slug: string): CalculatorMeta | undefined {
+  return CALCULATORS.find((c) => c.category === category && c.slug === slug);
+}
+
+export function getCalculatorBySlug(slug: string): CalculatorMeta | undefined {
+  return CALCULATORS.find((c) => c.slug === slug);
+}
+
+export function calculatorsIn(category: string): CalculatorMeta[] {
+  return CALCULATORS.filter((c) => c.category === category);
+}
+
+export function calcPath(c: Pick<CalculatorMeta, "category" | "slug">): string {
+  return `/${c.category}/${c.slug}/`;
+}

@@ -1,0 +1,38 @@
+import type { ComponentType } from "react";
+import DdayCalculator from "./dday/Calculator";
+import FreelancerTaxCalculator from "./freelancer-tax/Calculator";
+import KoreanAgeCalculator from "./korean-age/Calculator";
+
+import SalaryCalculator from "./salary/Calculator";
+import InsuranceCalculator from "./insurance/Calculator";
+import HourlyWageCalculator from "./hourly-wage/Calculator";
+import SeveranceCalculator from "./severance/Calculator";
+import AnnualLeaveCalculator from "./annual-leave/Calculator";
+import VatCalculator from "./vat/Calculator";
+import LoanCalculator from "./loan/Calculator";
+import SavingsCalculator from "./savings/Calculator";
+import BrokerageCalculator from "./brokerage/Calculator";
+import AreaCalculator from "./area/Calculator";
+import BmiCalculator from "./bmi/Calculator";
+import PercentCalculator from "./percent/Calculator";
+import CharCountCalculator from "./char-count/Calculator";
+
+/** slug → 계산기 화면 컴포넌트 */
+export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
+  "freelancer-tax": FreelancerTaxCalculator,
+  dday: DdayCalculator,
+  "korean-age": KoreanAgeCalculator,
+  salary: SalaryCalculator,
+  insurance: InsuranceCalculator,
+  "hourly-wage": HourlyWageCalculator,
+  severance: SeveranceCalculator,
+  "annual-leave": AnnualLeaveCalculator,
+  vat: VatCalculator,
+  loan: LoanCalculator,
+  savings: SavingsCalculator,
+  brokerage: BrokerageCalculator,
+  area: AreaCalculator,
+  bmi: BmiCalculator,
+  percent: PercentCalculator,
+  "char-count": CharCountCalculator,
+};

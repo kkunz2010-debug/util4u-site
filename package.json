@@ -1,0 +1,31 @@
+{
+  "name": "util4u-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/fix-segment-files.mjs out",
+    "start": "npx serve@14 out",
+    "lint": "eslint",
+    "test": "vitest run",
+    "check": "tsc --noEmit && eslint && vitest run",
+    "deploy": "node scripts/deploy.mjs",
+    "predev": "node scripts/copy-fonts.mjs",
+    "prebuild": "node scripts/copy-fonts.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "pretendard": "^1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
