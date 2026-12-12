@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/2cr76456i9-l-.css","style"]
-:HL["/_next/static/chunks/06g4q05liqkrq.css","style"]
+:HL["/_next/static/chunks/0c9ntw09ko7wb.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"category","t":"d","k":"tax","s":["about","contact","guide","privacy"]},"h":131136,"c":"$Q2"}]]
-0:{"b":"Q-WX3flFLBNQ5NNzcKxeK","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"18brKWz48jEpPaM2RjIK9","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
