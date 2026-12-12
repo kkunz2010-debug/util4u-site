@@ -23,6 +23,6 @@ export const meta: CalculatorMeta = {
   ],
   sources: [{ name: "대한비만학회 — 비만 진료지침 2022", url: "https://general.kosso.or.kr" }],
   related: ["korean-age", "percent"],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-13",
   isNew: true,
 };

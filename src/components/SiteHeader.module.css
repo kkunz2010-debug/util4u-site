@@ -45,7 +45,6 @@
 .menuLinks { list-style: none; margin: 6px 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .menuLinks a { display: inline-block; padding: 6px 0; font-size: 14px; color: var(--text-2); }
 .menuLinks a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.soon { font-size: 13px; color: var(--text-3); padding: 6px 0; }
 
 @media (min-width: 720px) {
   .menuGrid { grid-template-columns: repeat(3, 1fr); column-gap: 32px; }

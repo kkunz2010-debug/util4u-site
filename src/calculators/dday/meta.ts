@@ -25,6 +25,6 @@ export const meta: CalculatorMeta = {
     { q: "윤년도 반영되나요?", a: "네. 2월 29일이 있는 해를 포함해 실제 달력 기준으로 계산합니다." },
   ],
   sources: [{ name: "한국천문연구원 천문우주지식정보 (달력 기준)", url: "https://astro.kasi.re.kr" }],
-  related: ["korean-age", "freelancer-tax"],
-  updatedAt: "2026-12-11",
+  related: ["korean-age", "annual-leave", "severance"],
+  updatedAt: "2026-12-13",
 };

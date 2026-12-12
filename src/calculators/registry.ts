@@ -22,6 +22,7 @@ import { meta as area } from "./area/meta";
 import { meta as bmi } from "./bmi/meta";
 import { meta as percent } from "./percent/meta";
 import { meta as charCount } from "./char-count/meta";
+import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
 export const CALCULATORS: CalculatorMeta[] = [
@@ -32,6 +33,9 @@ export const CALCULATORS: CalculatorMeta[] = [
   dday, koreanAge, bmi,
   percent, charCount,
 ];
+
+/** 계산기가 하나라도 있는 분야만. 빈 분야는 메뉴·홈·주소 어디에도 만들지 않는다 */
+export const ACTIVE_CATEGORIES = CATEGORIES.filter((c) => CALCULATORS.some((x) => x.category === c.slug));
 
 export function getCalculator(category: string, slug: string): CalculatorMeta | undefined {
   return CALCULATORS.find((c) => c.category === category && c.slug === slug);

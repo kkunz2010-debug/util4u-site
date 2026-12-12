@@ -79,6 +79,6 @@ export const SOCIAL_INSURANCE_META = {
     { name: "국민건강보험공단 — 보험료율·상하한", url: "https://www.nhis.or.kr" },
     { name: "근로복지공단 — 고용·산재보험료", url: "https://www.comwel.or.kr" },
     { name: "2027년 장기요양보험료율 0.9994% 결정 보도 (2026-10-30)", url: "http://www.khanews.com/news/articleView.html?idxno=252013" },
-    { name: "2027년 국민연금 보험료율 10% 인상 안내", url: "https://www.make2t.kr/2026/11/2027-national-pension-payroll-calculation.html" },
+    { name: "국민연금법 제88조 및 부칙 — 보험료율 (국가법령정보센터)", url: "https://www.law.go.kr/법령/국민연금법" },
   ],
 };

@@ -290,7 +290,8 @@ main { min-height: calc(100vh - var(--header-h) - 200px); padding: 24px 0 72px; 
 .stepper input { width: 100%; height: 100%; border: 0; text-align: right; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; background: transparent; padding: 0 4px; }
 .stepper input:focus { outline: none; }
 .stepper-unit { padding: 0 12px 0 4px; color: var(--text-2); font-weight: 600; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 480px) { .field-row input[type="date"] { font-size: 15px; padding-left: 10px; padding-right: 8px; } }
 
 /* ===== 접는 설정 ===== */
 .more { margin: 4px 0 8px; }
@@ -299,3 +300,37 @@ main { min-height: calc(100vh - var(--header-h) - 200px); padding: 24px 0 72px; 
 .more summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s var(--ease); }
 .more[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
 .more[open] > div { padding-top: 10px; }
+
+/* 가이드 본문·계산기 추가 설명 */
+.guide h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 40px 0 12px; }
+.guide h2:first-child { margin-top: 0; }
+.guide p, .guide li { color: var(--text-2); line-height: 1.75; }
+.guide p + p { margin-top: 10px; }
+.guide ul { padding-left: 20px; margin-top: 8px; }
+.guide li + li { margin-top: 6px; }
+.guide strong { color: var(--text); }
+.guide a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.g-summary { border: 1.5px solid var(--brand); border-radius: var(--r-md, 12px); padding: 18px 20px; margin: 4px 0 32px; background: var(--surface); }
+.g-summary strong { display: block; margin-bottom: 8px; }
+.g-summary ul { padding-left: 20px; }
+.g-summary li { color: var(--text-2); line-height: 1.7; }
+.g-summary li + li { margin-top: 4px; }
+.g-table { overflow-x: auto; margin: 16px 0; }
+.g-table table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+.g-table caption { text-align: left; font-size: 13px; color: var(--text-3); padding-bottom: 8px; white-space: normal; }
+.g-table th, .g-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.g-table th:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+.g-table th:last-child, .g-table td:last-child { padding-right: 0; }
+.g-table thead th { font-size: 13px; font-weight: 600; color: var(--text-2); background: none; }
+.g-table tr.strong th, .g-table tr.strong td { color: var(--primary); font-weight: 700; }
+.guide ol { padding-left: 20px; margin-top: 8px; }
+.guide-foot p { color: var(--text-2); font-size: 15px; }
+.guide-foot p a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.guide h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.guide-ex > div + div { margin-top: 32px; }
+.g-summary ul { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .g-table table { font-size: 13px; }
+  .g-table th, .g-table td { padding: 9px 6px; }
+  .g-table thead th { font-size: 12px; }
+}

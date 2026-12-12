@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/content/categories";
+import { ACTIVE_CATEGORIES } from "@/calculators/registry";
 import { SITE } from "@/content/site";
 
 export function SiteFooter() {
@@ -7,11 +7,12 @@ export function SiteFooter() {
     <footer style={{ borderTop: "1px solid var(--line)", background: "var(--footer-bg)", padding: "28px 0 36px" }}>
       <div className="container">
         <nav aria-label="카테고리" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", fontSize: 14, color: "var(--text-2)" }}>
-          {CATEGORIES.map((c) => (
+          {ACTIVE_CATEGORIES.map((c) => (
             <Link key={c.slug} href={`/${c.slug}/`}>{c.name}</Link>
           ))}
         </nav>
         <nav aria-label="사이트 정보" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", fontSize: 14, marginTop: 14, fontWeight: 600 }}>
+          <Link href="/guide/">가이드</Link>
           <Link href="/about/">소개</Link>
           <Link href="/privacy/">개인정보처리방침</Link>
           <Link href="/contact/">문의하기</Link>

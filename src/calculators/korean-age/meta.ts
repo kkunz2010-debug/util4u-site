@@ -30,6 +30,6 @@ export const meta: CalculatorMeta = {
     { name: "법제처 — 만 나이 통일법 안내", url: "https://www.moleg.go.kr" },
     { name: "국가법령정보센터 — 민법 제158조·제160조", url: "https://www.law.go.kr/법령/민법" },
   ],
-  related: ["dday", "freelancer-tax"],
-  updatedAt: "2026-12-11",
+  related: ["dday", "annual-leave", "bmi"],
+  updatedAt: "2026-12-13",
 };

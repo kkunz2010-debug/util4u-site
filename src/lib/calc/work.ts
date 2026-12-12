@@ -1,4 +1,5 @@
 import { ACCIDENT_AVERAGE_RATE, EMPLOYMENT, EMPLOYMENT_STABILITY, periodAt } from "@/data/rates/social-insurance";
+import { MONTHLY_HOURS_40 } from "@/data/rates/minimum-wage";
 import { addMonths, diffDays, type YMD } from "@/lib/date";
 import { floor1, floor10 } from "@/lib/format";
 import { employeeInsurance } from "./salary";
@@ -82,6 +83,8 @@ export interface SeveranceInput {
   annualBonus: number;
   /** 최근 1년 연차수당 총액 */
   annualLeavePay: number;
+  /** 월 통상임금 (주 40시간, 월 209시간 기준). 0이면 비교하지 않음 */
+  monthlyOrdinary?: number;
 }
 
 export interface SeveranceResult {
@@ -89,6 +92,10 @@ export interface SeveranceResult {
   serviceDays: number;
   periodDays: number;
   averageDailyWage: number;
+  /** 1일 통상임금 = 월 통상임금 ÷ 209 × 8 */
+  ordinaryDailyWage: number;
+  /** 실제 적용한 1일 임금 (평균임금과 통상임금 중 큰 값, 근로기준법 제2조 제2항) */
+  appliedDailyWage: number;
   severance: number;
 }
 
@@ -97,9 +104,11 @@ export function severancePay(i: SeveranceInput): SeveranceResult {
   const periodDays = diffDays(addMonths(i.end, -3), i.end);
   const included = i.wages3m + (i.annualBonus * 3) / 12 + (i.annualLeavePay * 3) / 12;
   const averageDailyWage = periodDays > 0 ? included / periodDays : 0;
+  const ordinaryDailyWage = ((i.monthlyOrdinary ?? 0) / MONTHLY_HOURS_40) * 8;
+  const appliedDailyWage = Math.max(averageDailyWage, ordinaryDailyWage);
   const eligible = serviceDays >= 365;
-  const severance = eligible ? floor1((averageDailyWage * 30 * serviceDays) / 365) : 0;
-  return { eligible, serviceDays, periodDays, averageDailyWage, severance };
+  const severance = eligible ? floor1((appliedDailyWage * 30 * serviceDays) / 365) : 0;
+  return { eligible, serviceDays, periodDays, averageDailyWage, ordinaryDailyWage, appliedDailyWage, severance };
 }
 
 /* ───────── 연차 ───────── */

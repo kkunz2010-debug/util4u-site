@@ -22,6 +22,6 @@ export const meta: CalculatorMeta = {
   ],
   sources: [{ name: "국세청 — 부가가치세 안내", url: "https://www.nts.go.kr" }],
   related: ["freelancer-tax", "percent", "salary"],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-13",
   isNew: true,
 };

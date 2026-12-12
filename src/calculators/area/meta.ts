@@ -22,6 +22,6 @@ export const meta: CalculatorMeta = {
   ],
   sources: [{ name: "국가기술표준원 — 법정계량단위 (평 → ㎡)", url: "https://www.kats.go.kr" }],
   related: ["brokerage", "loan"],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-13",
   isNew: true,
 };

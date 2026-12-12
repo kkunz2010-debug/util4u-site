@@ -126,15 +126,11 @@ export function HeaderActions({ items, categories }: Props) {
                       <span>{c.name}</span>
                       <span>{list.length || ""}</span>
                     </Link>
-                    {list.length > 0 ? (
-                      <ul className={styles.menuLinks}>
-                        {list.map((it) => (
-                          <li key={it.href}><Link href={it.href}>{it.name}</Link></li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className={styles.menuLinks}><span className={styles.soon}>준비 중</span></p>
-                    )}
+                    <ul className={styles.menuLinks}>
+                      {list.map((it) => (
+                        <li key={it.href}><Link href={it.href}>{it.name}</Link></li>
+                      ))}
+                    </ul>
                   </div>
                 );
               })}

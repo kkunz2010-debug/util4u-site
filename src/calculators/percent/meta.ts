@@ -23,6 +23,6 @@ export const meta: CalculatorMeta = {
   ],
   sources: [],
   related: ["vat", "savings", "char-count"],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-13",
   isNew: true,
 };

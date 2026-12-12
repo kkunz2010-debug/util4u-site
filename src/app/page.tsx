@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { CALCULATORS, calcPath, getCalculatorBySlug } from "@/calculators/registry";
+import { ACTIVE_CATEGORIES, CALCULATORS, calcPath, getCalculatorBySlug } from "@/calculators/registry";
 import { HomeSearch } from "@/components/HomeSearch";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CATEGORIES, getCategory } from "@/content/categories";
+import { getCategory } from "@/content/categories";
+import { GUIDES, guidePath } from "@/guides/registry";
 import { SITE } from "@/content/site";
 import styles from "./home.module.css";
 
@@ -14,7 +15,7 @@ const PRINCIPLES = [
 ];
 
 export default function Home() {
-  const counts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, CALCULATORS.filter((x) => x.category === c.slug).length]));
+  const counts = Object.fromEntries(ACTIVE_CATEGORIES.map((c) => [c.slug, CALCULATORS.filter((x) => x.category === c.slug).length]));
   const featured = getCalculatorBySlug("freelancer-tax");
   const latest = CALCULATORS.filter((c) => c.isNew).concat(CALCULATORS.filter((c) => !c.isNew)).slice(0, 8);
 
@@ -54,12 +55,12 @@ export default function Home() {
       <section className="section" aria-labelledby="cats">
         <h2 id="cats" className="section-title"><span className="idx">01</span>분야별 계산기</h2>
         <ul className={styles.catGrid}>
-          {CATEGORIES.map((c) => (
+          {ACTIVE_CATEGORIES.map((c) => (
             <li key={c.slug}>
               <Link href={`/${c.slug}/`} className={styles.cat}>
                 <Icon name={c.icon} size={24} />
                 <span className={styles.catName}>{c.name}</span>
-                <span className={styles.catCount}>{counts[c.slug] > 0 ? counts[c.slug] : "준비 중"}</span>
+                <span className={styles.catCount}>{counts[c.slug]}</span>
               </Link>
             </li>
           ))}
@@ -87,8 +88,27 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="section" aria-labelledby="guides">
+        <h2 id="guides" className="section-title"><span className="idx">03</span>직접 계산해 본 가이드</h2>
+        <ul className="list list-2 list-plain">
+          {GUIDES.slice(0, 6).map((g) => (
+            <li key={g.slug}>
+              <Link href={guidePath(g)} className="list-row">
+                <span className="icon-box"><Icon name="compass" /></span>
+                <span>
+                  <span className="list-name">{g.short}</span>
+                  <span className="list-desc" style={{ display: "block" }}>{g.lead}</span>
+                </span>
+                <Icon name="chevronRight" size={18} className="list-go" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p style={{ marginTop: 14 }}><Link href="/guide/" className="btn btn-ghost btn-sm">가이드 전체 보기</Link></p>
+      </section>
+
       <section className="section" aria-labelledby="why">
-        <h2 id="why" className="section-title"><span className="idx">03</span>util4u는 이렇게 만듭니다</h2>
+        <h2 id="why" className="section-title"><span className="idx">04</span>util4u는 이렇게 만듭니다</h2>
         <ol className={styles.principles}>
           {PRINCIPLES.map((p) => (
             <li key={p.title}>

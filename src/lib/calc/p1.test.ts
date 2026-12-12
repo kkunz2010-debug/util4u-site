@@ -27,6 +27,13 @@ describe("퇴직금", () => {
     expect(r.periodDays).toBe(92);
     expect(r.severance).toBe(Math.floor((9_000_000 / 92) * 30 * 731 / 365));
   });
+  it("통상임금이 평균임금보다 높으면 통상임금 적용 (월 300만 원 → 1일 114,832원)", () => {
+    const r = severancePay({ start: d("2025-01-01"), end: d("2026-01-01"), wages3m: 9_000_000, annualBonus: 0, annualLeavePay: 0, monthlyOrdinary: 3_000_000 });
+    expect(Math.floor(r.ordinaryDailyWage)).toBe(114_832);
+    expect(r.severance).toBe(3_444_976);
+    const low = severancePay({ start: d("2025-01-01"), end: d("2026-01-01"), wages3m: 9_000_000, annualBonus: 0, annualLeavePay: 0, monthlyOrdinary: 1_000_000 });
+    expect(low.appliedDailyWage).toBe(low.averageDailyWage);
+  });
   it("1년 미만이면 대상 아님", () => {
     expect(severancePay({ start: d("2025-06-01"), end: d("2026-05-31"), wages3m: 9_000_000, annualBonus: 0, annualLeavePay: 0 }).eligible).toBe(false);
     expect(severancePay({ start: d("2025-06-01"), end: d("2026-06-01"), wages3m: 9_000_000, annualBonus: 0, annualLeavePay: 0 }).eligible).toBe(true);

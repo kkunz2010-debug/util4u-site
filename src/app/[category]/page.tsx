@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { calcPath, calculatorsIn } from "@/calculators/registry";
+import { ACTIVE_CATEGORIES, calcPath, calculatorsIn } from "@/calculators/registry";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { CATEGORIES, getCategory } from "@/content/categories";
+import { getCategory } from "@/content/categories";
+import { GUIDES, guidePath } from "@/guides/registry";
 import { SITE } from "@/content/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.slug }));
+  return ACTIVE_CATEGORIES.map((c) => ({ category: c.slug }));
 }
 
 type Params = Promise<{ category: string }>;
@@ -19,13 +20,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { category } = await params;
   const cat = getCategory(category);
   if (!cat) return {};
-  const items = calculatorsIn(category);
   return {
     title: `${cat.name} 계산기 모음`,
     description: cat.description,
     alternates: { canonical: `/${cat.slug}/` },
-    // 계산기가 하나도 없는 카테고리는 아직 색인하지 않는다 (빈 페이지 방지)
-    robots: items.length === 0 ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -34,6 +32,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
   const cat = getCategory(category);
   if (!cat) notFound();
   const items = calculatorsIn(category);
+  const guides = GUIDES.filter((g) => g.category === category);
 
   return (
     <div className="container">
@@ -54,8 +53,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
         <p className="lead">{cat.description}</p>
       </header>
 
-      {items.length > 0 ? (
-        <ul className="list list-2">
+      <ul className="list list-2">
           {items.map((c) => (
             <li key={c.slug}>
               <Link href={calcPath(c)} className="list-row">
@@ -68,15 +66,32 @@ export default async function CategoryPage({ params }: { params: Params }) {
               </Link>
             </li>
           ))}
-        </ul>
-      ) : (
-        <div className="panel"><p className="muted">이 분야 계산기를 준비하고 있어요. 곧 추가됩니다.</p></div>
+      </ul>
+
+      {guides.length > 0 && (
+        <section className="section" aria-labelledby="guides">
+          <h2 id="guides" className="section-title">함께 읽는 가이드</h2>
+          <ul className="list list-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g)} className="list-row">
+                  <span className="icon-box"><Icon name="compass" /></span>
+                  <span>
+                    <span className="list-name">{g.short}</span>
+                    <span className="list-desc" style={{ display: "block" }}>{g.lead}</span>
+                  </span>
+                  <Icon name="chevronRight" size={18} className="list-go" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section className="section" aria-labelledby="others">
         <h2 id="others" className="section-title">다른 분야</h2>
         <div className="chips">
-          {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
+          {ACTIVE_CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
             <Link key={c.slug} href={`/${c.slug}/`} className="chip">
               <Icon name={c.icon} size={16} />{c.name}
             </Link>
