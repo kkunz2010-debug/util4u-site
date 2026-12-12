@@ -37,7 +37,7 @@ export const meta: CalculatorMeta = {
     { name: "국세청 — 근로소득 간이세액표 (소득세법 시행령 별표2, 2026.2.27 개정)", url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6583&cntntsId=7862" },
     ...SOCIAL_INSURANCE_META.sources,
   ],
-  related: ["insurance", "hourly-wage", "severance", "freelancer-tax"],
+  related: ["year-end-tax", "insurance", "hourly-wage", "severance"],
   updatedAt: SOCIAL_INSURANCE_META.lastVerified,
   isNew: true,
 };

@@ -6,6 +6,7 @@ import { bmi, percent, sqmToPyeong, textStats } from "@/lib/calc/life";
 import { nthDay } from "@/lib/calc/dday";
 import { formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
+import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 
 export interface Example {
   title: string;
@@ -24,7 +25,107 @@ const sms = textStats(SMS);
 const INTRO = "고객 문의 응답 시간을 줄이기 위해 답변 양식 12개를 만들었습니다.";
 const intro = textStats(INTRO);
 
+/** 1,234만 원 (만 원 미만 반올림) */
+const man = (n: number) => `${comma(Math.round(n / 10_000))}만 원`;
+const ye = (o: Partial<typeof EMPTY_YEAR_END>) => yearEndTax({ ...EMPTY_YEAR_END, ...o });
+/** 공제를 하나 추가했을 때 줄어드는 세금 (지방소득세 포함) */
+const cut = (base: Partial<typeof EMPTY_YEAR_END>, add: Partial<typeof EMPTY_YEAR_END>) => (ye(base).finalTax - ye({ ...base, ...add }).finalTax) * 1.1;
+const noCard = { credit: 0, debit: 0, market: 0, transit: 0, culture: 0 };
+const signed = (n: number) => (n >= 0 ? `${man(n)} 환급` : `${man(-n)} 납부`);
+
 export const EXAMPLES: Record<string, Example[]> = {
+  "year-end-tax": [
+    {
+      title: "같은 총급여라도 공제에 따라 이만큼 달라져요",
+      body: ["카드는 총급여의 45%를 신용카드와 체크카드로 절반씩 썼다고 봤어요. 월급에서 뗀 세금은 간이세액표로 추정했고 지방소득세까지 더한 금액이에요."],
+      table: {
+        caption: "본인 1명, 2026년 귀속 예상 결과",
+        head: ["총급여", "공제 없음", "카드만", "카드 + 연금저축 300만"],
+        rows: [30, 40, 50, 60, 70].map((m) => {
+          const gross = m * 1_000_000;
+          const card = { ...noCard, credit: gross * 0.225, debit: gross * 0.225 };
+          return [`${comma(m * 100)}만 원`, signed(ye({ gross }).refund), signed(ye({ gross, card }).refund), signed(ye({ gross, card, pensionSavings: 3_000_000 }).refund)];
+        }),
+      },
+      after: ["매달 세금을 간이세액표대로 냈다면, 공제받을 지출이 거의 없는 1인 가구는 오히려 더 내는 경우가 많아요."],
+    },
+    {
+      title: "공제 하나가 줄여 주는 세금",
+      body: ["총급여 5,000만 원인 직장인이 공제를 하나씩 추가했을 때 실제로 줄어드는 세금이에요. 소득공제는 세율만큼, 세액공제는 그 금액이 그대로 줄어요."],
+      table: {
+        caption: "총급여 5,000만 원, 본인 1명 기준 (지방소득세 포함)",
+        head: ["추가한 공제", "줄어드는 세금"],
+        rows: ([
+          ["부모님 1명 기본공제", { otherDependents: 1 }],
+          ["체크카드로 2,000만 원 사용", { card: { ...noCard, debit: 20_000_000 } }],
+          ["연금저축 600만 원", { pensionSavings: 6_000_000 }],
+          ["월세 50만 원씩 12개월", { rent: 6_000_000 }],
+          ["보장성 보험료 100만 원", { insurance: 1_000_000 }],
+          ["본인 의료비 200만 원", { medicalOwn: 2_000_000 }],
+          ["고향사랑기부금 10만 원", { hometown: 100_000 }],
+        ] as [string, Partial<typeof EMPTY_YEAR_END>][]).map(([label, add]) => [label, `${comma(Math.floor(cut({ gross: 50_000_000 }, add)))}원`]),
+      },
+      after: ["의료비는 총급여의 3%(150만 원)를 넘긴 50만 원만 공제돼서, 200만 원을 써도 줄어드는 세금이 작아요."],
+    },
+  ],
+  "card-deduction": [
+    {
+      title: "총급여별로 한도를 채우는 데 필요한 사용액",
+      body: ["신용카드로 총급여의 25%를 채우고, 나머지를 모두 체크카드나 현금영수증으로 쓴 경우예요. 자녀가 없을 때를 기준으로 했어요."],
+      table: {
+        caption: "기본한도를 꽉 채우는 1년 사용액",
+        head: ["총급여", "25% 기준", "필요한 체크카드", "합계", "공제 한도"],
+        rows: [30, 40, 50, 70, 80].map((m) => {
+          const gross = m * 1_000_000;
+          const { threshold, limit } = cardDeduction({ ...noCard, gross, children: 0 });
+          const need = limit / 0.3;
+          return [`${comma(m * 100)}만 원`, man(threshold), man(need), man(threshold + need), man(limit)];
+        }),
+      },
+      after: ["한도를 채웠다면 카드를 더 써도 기본공제는 늘지 않아요. 전통시장, 대중교통, 문화비만 추가한도로 더 받아요."],
+    },
+    {
+      title: "2,000만 원을 어떻게 나눠 썼는지에 따른 차이",
+      body: ["총급여 4,000만 원인 사람이 똑같이 2,000만 원을 썼을 때예요. 신용카드 1,000만 원은 25%를 채우는 데 쓰이니 그 이상을 체크카드로 바꾸는 게 핵심이에요."],
+      table: {
+        caption: "총급여 4,000만 원, 사용액 2,000만 원",
+        head: ["신용카드", "체크카드", "소득공제액"],
+        rows: [20, 15, 10, 5, 0].map((c) => {
+          const r = cardDeduction({ ...noCard, gross: 40_000_000, children: 0, credit: c * 1_000_000, debit: (20 - c) * 1_000_000 });
+          return [c ? `${comma(c * 100)}만 원` : "0원", c < 20 ? `${comma((20 - c) * 100)}만 원` : "0원", man(r.deduction)];
+        }),
+      },
+      after: ["신용카드를 1,000만 원보다 적게 써도 공제액은 같아요. 25%까지는 혜택이 좋은 신용카드를 써도 손해가 없다는 뜻이에요."],
+    },
+  ],
+  "rent-credit": [
+    {
+      title: "월세별 세액공제액",
+      body: ["12개월 내내 월세를 낸 경우예요. 지방소득세는 세액공제액의 10%만큼 더 줄어요."],
+      table: {
+        caption: "2026년에 낸 월세 기준",
+        head: ["월세", "1년 월세", "총급여 5,500만 이하", "5,500만~8,000만"],
+        rows: [40, 50, 60, 70, 80, 90].map((w) => {
+          const y = w * 120_000;
+          return [`${w}만 원`, `${comma(w * 12)}만 원`, `${comma(rentCredit(50_000_000, y).credit)}원`, `${comma(rentCredit(60_000_000, y).credit)}원`];
+        }),
+      },
+      after: ["월세가 약 83만 원을 넘으면 1년 합계가 1,000만 원 한도를 넘어서 공제액이 더 늘지 않아요."],
+    },
+    {
+      title: "총급여가 낮으면 다 돌려받지 못할 수 있어요",
+      body: ["월세 60만 원을 12개월 냈을 때, 계산된 공제액과 실제로 줄어드는 소득세를 비교했어요. 본인 기본공제와 4대보험만 있는 경우예요."],
+      table: {
+        caption: "월세 60만 원 × 12개월",
+        head: ["총급여", "계산된 공제액", "줄어드는 소득세"],
+        rows: [20, 24, 28, 32, 40].map((m) => {
+          const gross = m * 1_000_000;
+          return [`${comma(m * 100)}만 원`, `${comma(rentCredit(gross, 7_200_000).credit)}원`, `${comma(ye({ gross }).finalTax - ye({ gross, rent: 7_200_000 }).finalTax)}원`];
+        }),
+      },
+      after: ["세액공제는 낼 세금까지만 줄여 줘요. 총급여가 낮다면 월세 공제만으로 세금이 0원이 될 수 있으니, 연금저축처럼 돈을 묶어 두는 공제를 더 채우기 전에 남은 세금을 먼저 확인하세요."],
+    },
+  ],
   area: [
     {
       title: "아파트 면적별 평수",

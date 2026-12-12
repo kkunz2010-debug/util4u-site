@@ -27,7 +27,7 @@ export const meta: CalculatorMeta = {
     { name: "공인중개사법 시행규칙 제20조 (국가법령정보센터)", url: "https://www.law.go.kr/법령/공인중개사법시행규칙" },
     { name: "한국공인중개사협회 — 중개보수 요율표", url: "https://www.kar.or.kr" },
   ],
-  related: ["area", "loan", "vat"],
+  related: ["area", "rent-credit", "loan"],
   updatedAt: "2026-12-11",
   isNew: true,
 };

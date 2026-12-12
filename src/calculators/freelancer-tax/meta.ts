@@ -58,7 +58,7 @@ export const meta: CalculatorMeta = {
     },
   ],
   sources: WITHHOLDING_META.sources,
-  related: ["dday", "korean-age"],
+  related: ["vat", "year-end-tax", "salary"],
   updatedAt: WITHHOLDING_META.lastVerified,
   isNew: true,
 };

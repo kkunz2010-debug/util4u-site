@@ -22,10 +22,14 @@ import { meta as area } from "./area/meta";
 import { meta as bmi } from "./bmi/meta";
 import { meta as percent } from "./percent/meta";
 import { meta as charCount } from "./char-count/meta";
+import { meta as yearEndTax } from "./year-end-tax/meta";
+import { meta as cardDeduction } from "./card-deduction/meta";
+import { meta as rentCredit } from "./rent-credit/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
 export const CALCULATORS: CalculatorMeta[] = [
+  yearEndTax, cardDeduction, rentCredit,
   salary, insurance, hourlyWage, severance, annualLeave,
   freelancerTax, vat,
   loan, savings,

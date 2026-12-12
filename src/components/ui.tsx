@@ -12,6 +12,7 @@ export function MoneyInput({
   onChange,
   quick = [],
   quickMode = "add",
+  help,
 }: {
   id: string;
   label: string;
@@ -21,6 +22,7 @@ export function MoneyInput({
   quick?: number[];
   /** add: 누를 때마다 더하기, set: 그 금액으로 설정 */
   quickMode?: "add" | "set";
+  help?: string;
 }) {
   return (
     <div className="field">
@@ -38,6 +40,7 @@ export function MoneyInput({
         <span className="input-suffix">원</span>
       </div>
       <div className="input-help" aria-live="polite">{wonKorean(value)}</div>
+      {help && <div className="input-help">{help}</div>}
       {quick.length > 0 && (
         <div className="chips">
           {quick.map((q) => (

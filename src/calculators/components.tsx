@@ -16,6 +16,9 @@ import AreaCalculator from "./area/Calculator";
 import BmiCalculator from "./bmi/Calculator";
 import PercentCalculator from "./percent/Calculator";
 import CharCountCalculator from "./char-count/Calculator";
+import YearEndTaxCalculator from "./year-end-tax/Calculator";
+import CardDeductionCalculator from "./card-deduction/Calculator";
+import RentCreditCalculator from "./rent-credit/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -35,4 +38,7 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   bmi: BmiCalculator,
   percent: PercentCalculator,
   "char-count": CharCountCalculator,
+  "year-end-tax": YearEndTaxCalculator,
+  "card-deduction": CardDeductionCalculator,
+  "rent-credit": RentCreditCalculator,
 };

@@ -16,7 +16,7 @@ export const CATEGORIES: Category[] = [
   { slug: "work", icon: "briefcase", name: "급여·근로", 
     description: "연봉·월급 실수령액, 4대보험, 시급·주휴수당, 퇴직금, 연차까지 일하는 사람을 위한 급여 계산기." },
   { slug: "tax", icon: "receipt", name: "세금", 
-    description: "프리랜서 3.3%·2.2% 원천징수와 부가세 공급가액 역산을 바로 계산하는 세금 계산기." },
+    description: "연말정산 환급금, 신용카드·월세 공제, 프리랜서 3.3%·2.2% 원천징수, 부가세를 바로 계산하는 세금 계산기." },
   { slug: "home", icon: "house", name: "부동산·주거", 
     description: "매매·전세·월세 중개보수(복비) 상한과 제곱미터·평 변환 등 집을 구할 때 쓰는 계산기." },
   { slug: "money", icon: "wallet", name: "금융·대출", 
