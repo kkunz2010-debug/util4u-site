@@ -7,6 +7,8 @@ import { nthDay } from "@/lib/calc/dday";
 import { formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
+import { carTax } from "@/lib/calc/car-tax";
+import { dependentIncome } from "@/lib/calc/dependent";
 
 export interface Example {
   title: string;
@@ -33,7 +35,71 @@ const cut = (base: Partial<typeof EMPTY_YEAR_END>, add: Partial<typeof EMPTY_YEA
 const noCard = { credit: 0, debit: 0, market: 0, transit: 0, culture: 0 };
 const signed = (n: number) => (n >= 0 ? `${man(n)} 환급` : `${man(-n)} 납부`);
 
+const car = (cc: number, regYear: number, regHalf: 1 | 2 = 1) => carTax({ kind: "car", cc, loadKg: 0, taxYear: 2027, regYear, regHalf });
+const inc = (o: { gross?: number; pension?: number; other?: number }) => dependentIncome({ gross: 0, pension: 0, other: 0, ...o });
+const FAMILY: [string, Parameters<typeof inc>[0]][] = [
+  ["어머니, 연금 월 40만", { pension: 4_800_000 }],
+  ["아버지, 연금 월 50만", { pension: 6_000_000 }],
+  ["자녀, 알바 급여 480만", { gross: 4_800_000 }],
+  ["배우자, 급여 400만·퇴직금 150만", { gross: 4_000_000, other: 1_500_000 }],
+  ["아버지, 급여 300만·연금 300만", { gross: 3_000_000, pension: 3_000_000 }],
+];
+
 export const EXAMPLES: Record<string, Example[]> = {
+  "car-tax": [
+    {
+      title: "같은 차도 해마다 세금이 줄어요",
+      body: ["1,998cc 승용차를 상반기에 등록했을 때 2027년에 내는 세금이에요. 처음 2년은 그대로고, 3년째부터 5%씩 빠져요."],
+      table: {
+        caption: "1,998cc, 지방교육세 포함 (단위: 원)",
+        head: ["처음 등록한 해", "할인", "1년 세금", "1월에 내면"],
+        rows: [2026, 2025, 2023, 2021, 2018, 2016, 2010].map((y) => {
+          const r = car(1998, y);
+          return [`${y}년`, `${Math.round(r.first.cut * 100)}%`, comma(r.total), comma(r.prepay[0].yearTotal)];
+        }),
+      },
+      after: ["12년째부터는 더 줄지 않아요. 2016년에 등록한 차와 2010년에 등록한 차의 세금이 같은 이유예요."],
+    },
+    {
+      title: "배기량 1cc 차이로 세금이 껑충 뛰기도 해요",
+      body: [`cc당 세액은 배기량 전체에 곱해요. 1,600cc 새 차는 1년에 ${comma(car(1600, 2026).total)}원인데 1,601cc라면 ${comma(car(1601, 2026).total)}원이에요. 중고차를 고를 때 1,600cc 안팎이라면 등록증의 배기량을 꼭 확인하세요.`],
+    },
+    {
+      title: "1월에 내는 것과 은행에 넣어 두는 것",
+      body: [
+        `2021년 상반기에 등록한 1,998cc 차라면 1월에 ${comma(car(1998, 2021).prepay[0].yearTotal)}원을 내고 ${comma(car(1998, 2021).prepay[0].saved)}원을 아껴요. 어차피 절반은 6월에, 나머지는 12월에 낼 돈이라 실제로 미리 내는 기간은 평균 8개월 정도예요.`,
+        "그래서 같은 돈을 그 기간 동안 예금에 넣었을 때의 이자보다 연납 할인이 큰 경우가 많아요. 다만 카드 할부 수수료를 내면서까지 연납하면 아끼는 금액보다 수수료가 더 클 수 있어요.",
+      ],
+    },
+  ],
+  "dependent-check": [
+    {
+      title: "소득이 조금 있는 가족, 되는 경우와 안 되는 경우",
+      body: ["받은 돈이 아니라 공제나 경비를 뺀 소득금액으로 봐요. 연금은 국민연금 중 세금을 매기는 금액이고, 나이와 함께 사는 조건은 모두 맞는다고 가정했어요."],
+      table: {
+        caption: "2026년 귀속, 소득 조건만 판정 (단위: 원)",
+        head: ["가족과 소득", "소득금액", "결과"],
+        rows: FAMILY.map(([name, o]) => {
+          const r = inc(o);
+          return [name, comma(r.total), r.ok ? "가능" : "안 됨"];
+        }),
+      },
+      after: ["급여 480만 원인 자녀는 소득금액이 100만 원을 넘지만 급여만 있어서 총급여 500만 원 기준을 쓰기 때문에 가능해요. 급여 400만 원인 배우자는 퇴직금이 함께 있어서 이 기준을 쓸 수 없고, 합계가 100만 원을 넘어서 안 돼요."],
+    },
+    {
+      title: "부모님 한 분을 올리면 세금이 얼마나 줄까요",
+      body: ["다른 공제 없이 본인만 있던 직장인이 부모님 한 분을 추가했을 때예요. 70세 이상이면 100만 원을 더 빼요."],
+      table: {
+        caption: "지방소득세 포함, 2026년 귀속 (단위: 원)",
+        head: ["내 총급여", "60~69세 부모님", "70세 이상 부모님"],
+        rows: [30, 40, 50, 70, 90].map((m) => {
+          const gross = m * 1_000_000;
+          return [`${comma(m * 100)}만 원`, comma(Math.floor(cut({ gross }, { otherDependents: 1 }))), comma(Math.floor(cut({ gross }, { otherDependents: 1, seniors: 1 })))];
+        }),
+      },
+      after: ["세율이 높을수록 많이 줄어요. 형제가 함께 부모님을 모신다면 세율이 높은 사람이 공제받는 편이 가족 전체로는 유리해요."],
+    },
+  ],
   "year-end-tax": [
     {
       title: "같은 총급여라도 공제에 따라 이만큼 달라져요",

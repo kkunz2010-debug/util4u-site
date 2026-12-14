@@ -1,0 +1,73 @@
+{
+  "phases": [
+    { "name": "새 사이트 구축", "when": "12월 11일", "state": "done", "detail": "Next.js 정적 사이트로 다시 만들고 계산기 16개로 시작" },
+    { "name": "도메인 전환과 검색 등록", "when": "12월 13일", "state": "done", "detail": "util4u.kr 연결, 구글 서치콘솔과 네이버에 사이트맵 제출" },
+    { "name": "애드센스 대비 보강", "when": "12월 13일", "state": "done", "detail": "가이드 10개, 계산기 예시, 소개 페이지, 빈 분야 숨김" },
+    { "name": "연말정산 계산기", "when": "12월 13일", "state": "done", "detail": "환급금, 신용카드, 월세 공제 3개" },
+    { "name": "1단계 확장", "when": "12월 15일 ~ 1월 15일", "state": "now", "detail": "화·금 주 2회, 10번에 나눠 새 페이지 추가" },
+    { "name": "애드센스 신청 판단", "when": "1월 18일 주", "state": "next", "detail": "색인과 검색 노출을 보고 결정" },
+    { "name": "2단계 신규와 개선", "when": "1월 18일 ~ 2월 28일", "state": "next", "detail": "화요일 신규 3개, 금요일 기존 페이지 개선" },
+    { "name": "쿠팡 추천 메뉴와 링크", "when": "애드센스 승인 뒤", "state": "next", "detail": "상단 메뉴와 상품 모음 페이지를 열고 쇼핑 계산기에 링크 시험" },
+    { "name": "데이터 페이지 시험", "when": "3월 이후", "state": "next", "detail": "연봉별 페이지 30개만 먼저 시험" }
+  ],
+  "batches": [
+    { "date": "2026-12-15", "items": [
+      { "slug": "car-tax", "category": "car", "name": "자동차세 (연납 할인)" },
+      { "slug": "dependent-check", "category": "tax", "name": "부양가족 공제 자격 확인" },
+      { "slug": "dual-income-child-deduction", "guide": true, "name": "맞벌이 부부, 자녀 공제는 누구에게?" } ] },
+    { "date": "2026-12-18", "items": [
+      { "slug": "annual-leave-pay", "category": "work", "name": "연차수당" },
+      { "slug": "ordinary-wage", "category": "work", "name": "통상임금·연장·야간수당" },
+      { "slug": "car-tax-table", "guide": true, "name": "배기량별 자동차세와 연납 할인표" } ] },
+    { "date": "2026-12-22", "items": [
+      { "slug": "business-days", "category": "date", "name": "영업일" },
+      { "slug": "holidays", "category": "date", "name": "2027년 공휴일·연휴 달력" },
+      { "slug": "leave-planner-2027", "guide": true, "name": "2027년 연차 붙여 쓰기 좋은 날" } ] },
+    { "date": "2026-12-24", "items": [
+      { "slug": "loan-limit", "category": "money", "name": "대출 한도 (DSR·LTV)" },
+      { "slug": "early-repayment", "category": "money", "name": "중도상환수수료" },
+      { "slug": "loan-limit-by-salary", "guide": true, "name": "연봉별 대출 한도표" } ] },
+    { "date": "2026-12-29", "items": [
+      { "slug": "acquisition-tax", "category": "home", "name": "취득세" },
+      { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" },
+      { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" } ] },
+    { "date": "2026-12-31", "items": [
+      { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" },
+      { "slug": "qr-code", "category": "tools", "name": "QR코드 만들기" },
+      { "slug": "fuel-vs-ev", "guide": true, "name": "휘발유·하이브리드·전기차 비용 비교" } ] },
+    { "date": "2027-01-05", "note": "2027년 요율 점검을 함께 진행", "items": [
+      { "slug": "unemployment", "category": "work", "name": "실업급여" },
+      { "slug": "unemployment-table", "guide": true, "name": "월급별 실업급여표" } ] },
+    { "date": "2027-01-08", "items": [
+      { "slug": "earned-income-credit", "category": "benefit", "name": "근로·자녀장려금" },
+      { "slug": "median-income", "category": "benefit", "name": "기준 중위소득" },
+      { "slug": "earned-income-credit-table", "guide": true, "name": "가구 유형별 장려금표" } ] },
+    { "date": "2027-01-12", "items": [
+      { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },
+      { "slug": "housing-score", "category": "home", "name": "청약 가점" },
+      { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" } ] },
+    { "date": "2027-01-15", "items": [
+      { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" },
+      { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" },
+      { "slug": "parental-leave-table", "guide": true, "name": "월급별 육아휴직 급여표" } ] },
+    { "date": "2027-01-19", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
+      { "slug": "unit-price", "category": "living", "name": "단위가격 비교" },
+      { "slug": "aircon-size", "category": "living", "name": "에어컨·제습기·공기청정기 평형" },
+      { "slug": "aircon-size-guide", "guide": true, "name": "방 크기에 맞는 에어컨 고르는 법" } ] },
+    { "date": "2027-01-26", "note": "쿠팡 링크 없이 공개, 설 준비", "items": [
+      { "slug": "serving-size", "category": "living", "name": "고기·쌀 인분" },
+      { "slug": "appliance-electricity", "category": "living", "name": "가전 전기요금" },
+      { "slug": "holiday-meat-guide", "guide": true, "name": "명절 고기, 인원수별로 얼마나 살까" } ] }
+  ],
+  "newCategories": [{ "slug": "living", "name": "살림·쇼핑" }],
+  "todos": [
+    { "who": "사용자", "what": "연말정산 환급금 계산기를 홈택스 모의계산과 같은 숫자로 비교", "when": "가능할 때" },
+    { "who": "사용자", "what": "서치콘솔 \"페이지\" 화면 공유 (색인 수 확인)", "when": "매주 월요일" },
+    { "who": "사용자", "what": "쿠팡 파트너스 계정이 있는지 알려 주기, 없으면 가입", "when": "1월 중순 전" },
+    { "who": "Claude", "what": "고용보험료율 2.0%와 가입 기준 월 80만 원이 확정됐는지 확인", "when": "1월 5일" },
+    { "who": "Claude", "what": "프리랜서 2.2% 제외 대상을 법령으로 확인", "when": "1월 5일" },
+    { "who": "Claude", "what": "2027년 월세 공제 한도 1,400만 원, 대중교통 카드공제 변경 확인", "when": "1월 5일" },
+    { "who": "Claude", "what": "2027년 건강보험 상·하한액 고시 반영", "when": "1월 5일" }
+  ],
+  "searchConsole": []
+}

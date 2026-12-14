@@ -45,3 +45,6 @@ next-env.d.ts
 
 # copied by scripts/copy-fonts.mjs
 /public/fonts/
+
+# npm run status 결과물
+/status/index.html

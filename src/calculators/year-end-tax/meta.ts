@@ -36,7 +36,7 @@ export const meta: CalculatorMeta = {
     { q: "국세청 미리보기와 결과가 달라요.", a: "4대보험료와 뗀 세금을 추정했거나, 중소기업 취업자 감면처럼 이 계산기가 다루지 않는 항목이 있으면 달라져요. 뗀 소득세를 직접 입력하면 차이가 많이 줄어요. 확정 금액은 회사와 홈택스 자료가 기준이에요." },
   ],
   sources: [S.incomeTaxLaw, S.childAge, S.cardLaw, S.specialLaw, S.rentLaw],
-  related: ["card-deduction", "rent-credit", "salary"],
+  related: ["dependent-check", "card-deduction", "rent-credit", "salary"],
   updatedAt: YEAR_END_META.lastVerified,
   isNew: true,
 };

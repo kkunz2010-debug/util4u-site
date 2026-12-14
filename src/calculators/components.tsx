@@ -19,6 +19,8 @@ import CharCountCalculator from "./char-count/Calculator";
 import YearEndTaxCalculator from "./year-end-tax/Calculator";
 import CardDeductionCalculator from "./card-deduction/Calculator";
 import RentCreditCalculator from "./rent-credit/Calculator";
+import CarTaxCalculator from "./car-tax/Calculator";
+import DependentCheckCalculator from "./dependent-check/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -41,4 +43,6 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "year-end-tax": YearEndTaxCalculator,
   "card-deduction": CardDeductionCalculator,
   "rent-credit": RentCreditCalculator,
+  "car-tax": CarTaxCalculator,
+  "dependent-check": DependentCheckCalculator,
 };

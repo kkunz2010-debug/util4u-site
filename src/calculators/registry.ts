@@ -25,10 +25,13 @@ import { meta as charCount } from "./char-count/meta";
 import { meta as yearEndTax } from "./year-end-tax/meta";
 import { meta as cardDeduction } from "./card-deduction/meta";
 import { meta as rentCredit } from "./rent-credit/meta";
+import { meta as carTax } from "./car-tax/meta";
+import { meta as dependentCheck } from "./dependent-check/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
 export const CALCULATORS: CalculatorMeta[] = [
+  carTax, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
   salary, insurance, hourlyWage, severance, annualLeave,
   freelancerTax, vat,
