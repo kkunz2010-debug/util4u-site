@@ -15,10 +15,11 @@
       { "slug": "car-tax", "category": "car", "name": "자동차세 (연납 할인)" },
       { "slug": "dependent-check", "category": "tax", "name": "부양가족 공제 자격 확인" },
       { "slug": "dual-income-child-deduction", "guide": true, "name": "맞벌이 부부, 자녀 공제는 누구에게?" } ] },
-    { "date": "2026-12-18", "items": [
+    { "date": "2026-12-17", "items": [
       { "slug": "annual-leave-pay", "category": "work", "name": "연차수당" },
-      { "slug": "ordinary-wage", "category": "work", "name": "통상임금·연장·야간수당" },
       { "slug": "car-tax-table", "guide": true, "name": "배기량별 자동차세와 연납 할인표" } ] },
+    { "date": "2026-12-18", "items": [
+      { "slug": "ordinary-wage", "category": "work", "name": "통상임금·연장·야간수당" } ] },
     { "date": "2026-12-22", "items": [
       { "slug": "business-days", "category": "date", "name": "영업일" },
       { "slug": "holidays", "category": "date", "name": "2027년 공휴일·연휴 달력" },
@@ -69,5 +70,7 @@
     { "who": "Claude", "what": "2027년 월세 공제 한도 1,400만 원, 대중교통 카드공제 변경 확인", "when": "1월 5일" },
     { "who": "Claude", "what": "2027년 건강보험 상·하한액 고시 반영", "when": "1월 5일" }
   ],
-  "searchConsole": []
+  "searchConsole": [
+    { "date": "12월 14일 확인 (옛 주소와 새 주소가 섞여 있음)", "indexed": 10 }
+  ]
 }

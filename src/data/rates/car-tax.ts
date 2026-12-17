@@ -42,7 +42,7 @@ export const PREPAY_RATE = 0.05;
 export const CAR_SINGLE_BILL_MAX = 100_000;
 
 export const CAR_TAX_META = {
-  lastVerified: "2026-12-14",
+  lastVerified: "2026-12-17",
   sources: {
     law: { name: "지방세법 제127조·제128조·제130조·제151조 (국가법령정보센터)", url: "https://www.law.go.kr/법령/지방세법/제127조" },
     decree: { name: "지방세법 시행령 제122조·제125조·제126조 — 차령 계산과 연납 이자율 5%", url: "https://www.law.go.kr/법령/지방세법시행령/제125조" },

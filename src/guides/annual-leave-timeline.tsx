@@ -77,7 +77,7 @@ export const guide: Guide = {
     "1년이 지난 다음 날까지 근무해야 15일이 추가로 생겨 모두 26일이 돼요.",
     `월급 300만 원이면 그 하루 차이가 연차수당으로 약 ${won(daily(3e6) * 15)}이에요.`,
   ],
-  calculators: ["annual-leave", "severance"],
+  calculators: ["annual-leave", "annual-leave-pay", "severance"],
   sources: [
     { name: "근로기준법 제60조·제61조 (국가법령정보센터)", url: "https://www.law.go.kr/법령/근로기준법" },
     { name: "고용노동부 — 1년 근로 후 연차 행정해석 변경 (2021.12)", url: "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=13052" },

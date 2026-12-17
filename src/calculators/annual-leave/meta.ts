@@ -24,7 +24,7 @@ export const meta: CalculatorMeta = {
     { q: "못 쓴 연차는 어떻게 되나요?", a: "연차는 생긴 날부터 1년 안에 써야 하고, 못 쓰면 연차수당으로 받아요. 다만 회사가 법에 맞게 연차 사용 촉진을 했다면 수당 지급 의무가 없어질 수 있어요." },
   ],
   sources: [{ name: "근로기준법 제60조 연차 유급휴가 (국가법령정보센터)", url: "https://www.law.go.kr/법령/근로기준법" }],
-  related: ["severance", "salary", "hourly-wage"],
+  related: ["annual-leave-pay", "severance", "salary", "hourly-wage"],
   updatedAt: "2026-12-11",
   isNew: true,
 };
