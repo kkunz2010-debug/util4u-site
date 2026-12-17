@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://util4u.kr/</loc>
-<lastmod>2026-12-14</lastmod>
+<lastmod>2026-12-17</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/work/</loc>
-<lastmod>2026-12-13</lastmod>
+<lastmod>2026-12-17</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tax/</loc>
@@ -22,7 +22,7 @@
 </url>
 <url>
 <loc>https://util4u.kr/car/</loc>
-<lastmod>2026-12-14</lastmod>
+<lastmod>2026-12-17</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/date/</loc>
@@ -37,8 +37,12 @@
 <lastmod>2026-12-13</lastmod>
 </url>
 <url>
+<loc>https://util4u.kr/work/annual-leave-pay/</loc>
+<lastmod>2026-12-17</lastmod>
+</url>
+<url>
 <loc>https://util4u.kr/car/car-tax/</loc>
-<lastmod>2026-12-14</lastmod>
+<lastmod>2026-12-17</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tax/dependent-check/</loc>
@@ -122,7 +126,11 @@
 </url>
 <url>
 <loc>https://util4u.kr/guide/</loc>
-<lastmod>2026-12-14</lastmod>
+<lastmod>2026-12-17</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/guide/car-tax-table/</loc>
+<lastmod>2026-12-17</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/guide/dual-income-child-deduction/</loc>
