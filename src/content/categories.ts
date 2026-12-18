@@ -26,7 +26,7 @@ export const CATEGORIES: Category[] = [
   { slug: "car", icon: "car", name: "자동차", 
     description: "배기량과 등록 연도로 1년 자동차세를 구하고, 1월에 한꺼번에 낼 때 줄어드는 금액까지 확인하는 자동차 계산기." },
   { slug: "date", icon: "calendar", name: "날짜·시간", 
-    description: "D-day와 며칠째, 100일·1000일 기념일, 만 나이와 다음 생일까지 계산하는 날짜 계산기." },
+    description: "공휴일·대체공휴일 제외 영업일, D-day와 며칠째, 100일·1000일 기념일, 만 나이와 다음 생일까지 계산하는 날짜 계산기." },
   { slug: "life", icon: "pulse", name: "건강·생활", 
     description: "키와 몸무게로 BMI와 정상 체중 범위를 확인하는 건강 계산기." },
   { slug: "tools", icon: "wrench", name: "도구·변환", 

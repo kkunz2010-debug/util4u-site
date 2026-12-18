@@ -10,6 +10,7 @@ import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/cal
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
+import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
   title: string;
@@ -48,8 +49,46 @@ const FAMILY: [string, Parameters<typeof inc>[0]][] = [
 
 const ow = (baseMonthly: number, extra: Partial<Parameters<typeof ordinaryWage>[0]> = {}) =>
   ordinaryWage({ mode: "monthly", baseMonthly, monthlyHours: 209, dailyHours: 8, workplaceSize: "5plus", year: 2026, ...extra });
+const feb2027Base = parseYMD("2027-02-05")!;
 
 export const EXAMPLES: Record<string, Example[]> = {
+  "business-days": [
+    {
+      title: "2027년 월별 영업일 수와 평일 공휴일 (연간 246영업일)",
+      body: [
+        "우주항공청 2027년 월력요항 기준으로 1년 365일 중 주 5일제 휴일은 119일, 실제 영업일은 246일입니다. 2026년 5월 시행된 노동절(5월 1일)과 제헌절(7월 17일)이 모두 토요일과 겹쳐 월요일 대체공휴일이 생겼습니다.",
+      ],
+      table: {
+        caption: "2027년 주 5일제·관공서 공휴일 기준 (단위: 일)",
+        head: ["월", "전체 일수", "영업일", "주말", "평일 공휴일"],
+        rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => {
+          const r = monthBusinessSummary(2027, m);
+          return [`${m}월`, `${r.totalDays}일`, `${r.businessDays}일`, `${r.weekendDays}일`, `${r.weekdayHolidayDays}일`];
+        }),
+      },
+      after: [
+        "5월(노동절 대체공휴일·어린이날·부처님오신날)과 9월(추석 연휴 3일)은 평일 공휴일이 3일씩 끼어 있어 영업일이 18~19일로 가장 적어요. 급여·정산 마감이나 프로젝트 일정을 잡을 때 월별 영업일 편차를 미리 확인하세요.",
+      ],
+    },
+    {
+      title: "연휴 직전에 신청하면 ‘N영업일 이내’와 ‘민법 N일 이내’가 크게 달라집니다",
+      body: [
+        "2027년 설 연휴(2월 6일 토요일~2월 9일 화요일 대체공휴일) 바로 전날인 2월 5일(금)에 배송·환불이나 서류를 접수한 사례입니다. 같은 숫자라도 ‘영업일 기준’과 ‘민법 달력 일수 기준’은 마감일이 최대 6일까지 벌어집니다.",
+      ],
+      table: {
+        caption: "기준일 2027년 2월 5일(금) · 설 연휴 4일(2/6~2/9) 포함",
+        head: ["기한", "N영업일 뒤 (주말·공휴일 제외)", "민법 N일 뒤 (말일만 익일 연장)"],
+        rows: [3, 5, 7, 10].map((days) => [
+          `${days}일`,
+          formatKoreanDate(addBusinessDays(feb2027Base, days).target),
+          formatKoreanDate(civilDeadline(feb2027Base, days).finalEnd),
+        ]),
+      },
+      after: [
+        "민법 기한은 중간에 낀 설 연휴를 그대로 날짜에 포함하고 마지막 날이 휴일일 때만 다음 평일로 미룹니다. 계약서나 공고문에 ‘영업일’ 단어가 적혀 있는지 먼저 확인하는 편이 안전해요.",
+      ],
+    },
+  ],
   "ordinary-wage": [
     {
       title: "월 통상임금별 통상시급과 1시간 수당 단가",

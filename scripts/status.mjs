@@ -32,6 +32,7 @@ for (const [file, key, name] of [
   ["year-end-tax", "YEAR_END_META", "연말정산 2026년 귀속"],
   ["dependent", "DEPENDENT_META", "부양가족 소득·나이 기준"],
   ["car-tax", "CAR_TAX_META", "자동차세·연납 할인"],
+  ["holidays", "HOLIDAYS_META", "법정공휴일·대체공휴일"],
 ]) rates.push({ name, verified: (await load(`/src/data/rates/${file}.ts`))[key].lastVerified });
 await vite.close();
 
