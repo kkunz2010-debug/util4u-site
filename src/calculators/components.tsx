@@ -22,6 +22,7 @@ import RentCreditCalculator from "./rent-credit/Calculator";
 import CarTaxCalculator from "./car-tax/Calculator";
 import DependentCheckCalculator from "./dependent-check/Calculator";
 import AnnualLeavePayCalculator from "./annual-leave-pay/Calculator";
+import OrdinaryWageCalculator from "./ordinary-wage/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -47,4 +48,5 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "car-tax": CarTaxCalculator,
   "dependent-check": DependentCheckCalculator,
   "annual-leave-pay": AnnualLeavePayCalculator,
+  "ordinary-wage": OrdinaryWageCalculator,
 };

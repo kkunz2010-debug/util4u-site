@@ -82,7 +82,7 @@ export const guide: Guide = {
     `세전으로는 ${won(g27 - g26)} 오르지만 실수령액은 ${won(b.net - a.net)} 늘어요.`,
     "식대 20만 원이 비과세로 나뉘어 있으면 같은 월급이라도 더 받아요.",
   ],
-  calculators: ["hourly-wage", "salary", "insurance"],
+  calculators: ["hourly-wage", "ordinary-wage", "salary", "insurance"],
   sources: [...MINIMUM_WAGE_META.sources, { name: "최저임금법 제5조·제6조 (국가법령정보센터)", url: "https://www.law.go.kr/법령/최저임금법" }],
   publishedAt: "2026-12-13",
   updatedAt: "2026-12-13",

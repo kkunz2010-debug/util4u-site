@@ -33,7 +33,7 @@ export const meta: CalculatorMeta = {
     { name: "근로기준법 제2조 제2항 — 평균임금이 통상임금보다 적은 경우", url: "https://www.law.go.kr/법령/근로기준법" },
     { name: "근로자퇴직급여 보장법 제8조 (국가법령정보센터)", url: "https://www.law.go.kr/법령/근로자퇴직급여보장법" },
   ],
-  related: ["salary", "annual-leave", "insurance"],
+  related: ["ordinary-wage", "salary", "annual-leave", "insurance"],
   updatedAt: "2026-12-13",
   isNew: true,
 };

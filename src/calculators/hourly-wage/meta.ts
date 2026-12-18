@@ -30,7 +30,7 @@ export const meta: CalculatorMeta = {
     ...MINIMUM_WAGE_META.sources,
     { name: "고용노동부 — 주휴수당 안내 (근로기준법 제55조)", url: "https://www.moel.go.kr" },
   ],
-  related: ["salary", "insurance", "annual-leave"],
+  related: ["ordinary-wage", "salary", "insurance", "annual-leave"],
   updatedAt: MINIMUM_WAGE_META.lastVerified,
   isNew: true,
 };

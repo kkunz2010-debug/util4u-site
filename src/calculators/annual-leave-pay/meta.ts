@@ -65,7 +65,7 @@ export const meta: CalculatorMeta = {
     { name: "고용노동부 개정 통상임금 노사지도 지침 (2025.02.06.)", url: "https://www.moel.go.kr" },
     ...MINIMUM_WAGE_META.sources,
   ],
-  related: ["annual-leave", "severance", "hourly-wage", "salary"],
+  related: ["ordinary-wage", "annual-leave", "severance", "hourly-wage", "salary"],
   updatedAt: "2026-12-17",
   isNew: true,
 };

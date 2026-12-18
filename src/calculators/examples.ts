@@ -9,6 +9,7 @@ import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
+import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 
 export interface Example {
   title: string;
@@ -45,7 +46,32 @@ const FAMILY: [string, Parameters<typeof inc>[0]][] = [
   ["아버지, 급여 300만·연금 300만", { gross: 3_000_000, pension: 3_000_000 }],
 ];
 
+const ow = (baseMonthly: number, extra: Partial<Parameters<typeof ordinaryWage>[0]> = {}) =>
+  ordinaryWage({ mode: "monthly", baseMonthly, monthlyHours: 209, dailyHours: 8, workplaceSize: "5plus", year: 2026, ...extra });
+
 export const EXAMPLES: Record<string, Example[]> = {
+  "ordinary-wage": [
+    {
+      title: "월 통상임금별 통상시급과 1시간 수당 단가",
+      body: ["주 40시간(월 209시간), 상시 5인 이상 사업장 기준입니다. 월 통상임금에는 기본급과 매월 정기·일률적으로 받는 고정수당, 연간 정기상여금의 1/12이 포함됩니다."],
+      table: {
+        caption: "209시간·5인 이상 사업장 기준 (단위: 원)",
+        head: ["월 통상임금", "통상시급", "1일(8시간)", "연장 1시간(1.5배)", "연장+야간 1시간(2배)"],
+        rows: [2_500_000, 3_000_000, 3_500_000, 4_000_000, 5_000_000].map((m) => {
+          const r = ow(m);
+          return [`${comma(m / 10_000)}만 원`, comma(r.hourlyWage), comma(r.dailyWage), comma(r.unitRates.overtime), comma(r.unitRates.overtimeNight)];
+        }),
+      },
+      after: ["정기상여금이 연 600만 원 있다면 월 통상임금이 50만 원 늘어납니다. 월 300만 원 기준으로 연장 1시간 단가가 약 3,588원 올라가니 상여금 항목을 빠뜨리지 마세요."],
+    },
+    {
+      title: "밤 10시 이후 야근과 휴일 10시간 근무, 중복 가산 계산",
+      body: [
+        `월 통상임금 300만 원(통상시급 ${comma(ow(3_000_000).hourlyWage)}원) 직장인이 평일 밤 9시부터 자정까지 3시간 야근한 경우입니다. 전체 3시간이 연장근로(1.5배)이고, 그중 밤 10시~자정 2시간은 야간근로(+0.5배)와 겹칩니다. 연장수당 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).overtimePay)}원에 야간 가산 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).nightPay)}원이 더해져 총 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).totalExtraPay)}원이 됩니다.`,
+        `휴일에 10시간을 근무하고 마지막 2시간이 밤 10시 이후였다면 8시간 이내분(1.5배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).holidayWithin8Pay)}원, 8시간 초과분(2.0배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).holidayOver8Pay)}원, 야간 가산(+0.5배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).nightPay)}원을 합산해 ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).totalExtraPay)}원으로 계산돼요.`,
+      ],
+    },
+  ],
   "car-tax": [
     {
       title: "같은 차도 해마다 세금이 줄어요",

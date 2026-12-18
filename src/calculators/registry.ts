@@ -28,11 +28,12 @@ import { meta as rentCredit } from "./rent-credit/meta";
 import { meta as carTax } from "./car-tax/meta";
 import { meta as dependentCheck } from "./dependent-check/meta";
 import { meta as annualLeavePay } from "./annual-leave-pay/meta";
+import { meta as ordinaryWage } from "./ordinary-wage/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
 export const CALCULATORS: CalculatorMeta[] = [
-  annualLeavePay,
+  ordinaryWage, annualLeavePay,
   carTax, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
   salary, insurance, hourlyWage, severance, annualLeave,
