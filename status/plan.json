@@ -21,7 +21,7 @@
     { "date": "2026-12-18", "items": [
       { "slug": "ordinary-wage", "category": "work", "name": "통상임금·연장·야간수당" },
       { "slug": "business-days", "category": "date", "name": "영업일" } ] },
-    { "date": "2026-12-22", "items": [
+    { "date": "2026-12-20", "items": [
       { "slug": "holidays", "category": "date", "name": "2027년 공휴일·연휴 달력" },
       { "slug": "leave-planner-2027", "guide": true, "name": "2027년 연차 붙여 쓰기 좋은 날" } ] },
     { "date": "2026-12-24", "items": [

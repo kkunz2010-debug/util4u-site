@@ -24,6 +24,7 @@ import DependentCheckCalculator from "./dependent-check/Calculator";
 import AnnualLeavePayCalculator from "./annual-leave-pay/Calculator";
 import OrdinaryWageCalculator from "./ordinary-wage/Calculator";
 import BusinessDaysCalculator from "./business-days/Calculator";
+import HolidaysCalculator from "./holidays/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -51,4 +52,5 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "annual-leave-pay": AnnualLeavePayCalculator,
   "ordinary-wage": OrdinaryWageCalculator,
   "business-days": BusinessDaysCalculator,
+  holidays: HolidaysCalculator,
 };
