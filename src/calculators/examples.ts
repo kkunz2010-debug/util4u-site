@@ -4,9 +4,10 @@
  */
 import { bmi, percent, sqmToPyeong, textStats } from "@/lib/calc/life";
 import { nthDay } from "@/lib/calc/dday";
-import { formatKoreanDate, parseYMD } from "@/lib/date";
+import { addMonths, formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
+import { earlyRepaymentFee } from "@/lib/calc/early-repayment";
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
@@ -109,6 +110,22 @@ export const EXAMPLES: Record<string, Example[]> = {
         `월 통상임금 300만 원(통상시급 ${comma(ow(3_000_000).hourlyWage)}원) 직장인이 평일 밤 9시부터 자정까지 3시간 야근한 경우입니다. 전체 3시간이 연장근로(1.5배)이고, 그중 밤 10시~자정 2시간은 야간근로(+0.5배)와 겹칩니다. 연장수당 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).overtimePay)}원에 야간 가산 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).nightPay)}원이 더해져 총 ${comma(ow(3_000_000, { overtimeHours: 3, nightHours: 2 }).totalExtraPay)}원이 됩니다.`,
         `휴일에 10시간을 근무하고 마지막 2시간이 밤 10시 이후였다면 8시간 이내분(1.5배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).holidayWithin8Pay)}원, 8시간 초과분(2.0배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).holidayOver8Pay)}원, 야간 가산(+0.5배) ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).nightPay)}원을 합산해 ${comma(ow(3_000_000, { holidayWithin8Hours: 8, holidayOver8Hours: 2, nightHours: 2 }).totalExtraPay)}원으로 계산돼요.`,
       ],
+    },
+  ],
+  "early-repayment": [
+    {
+      title: "1억 원을 1년 뒤 갚으면 수수료가 얼마나 줄어요?",
+      body: ["수수료율 1.2%, 부과기간 3년 대출을 1억 원 받은 경우예요. 일찍 갚을수록 비싸고, 3년이 지나면 0원이에요."],
+      table: {
+        caption: "수수료율 1.2%, 원금 1억 원 (단위: 원)",
+        head: ["갚는 시점", "남은 일수", "수수료"],
+        rows: [0, 6, 12, 24, 30, 36].map((mo) => {
+          const st = { y: 2026, m: 1, d: 1 };
+          const r = earlyRepaymentFee({ amount: 100_000_000, ratePct: 1.2, start: st, maturity: { y: 2056, m: 1, d: 1 }, repay: addMonths(st, mo), periodYears: 3 });
+          return [mo === 0 ? "실행 당일" : `${mo}개월 뒤`, comma(r.remainDays), comma(r.fee)];
+        }),
+      },
+      after: ["수수료율이 0.6%라면 위 금액이 정확히 절반이에요. 갈아타기 전에 새 대출의 이자 절감액과 비교해 보세요."],
     },
   ],
   "car-tax": [

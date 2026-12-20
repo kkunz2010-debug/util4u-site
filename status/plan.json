@@ -23,10 +23,10 @@
       { "slug": "business-days", "category": "date", "name": "영업일" } ] },
     { "date": "2026-12-20", "items": [
       { "slug": "holidays", "category": "date", "name": "2027년 공휴일·연휴 달력" },
-      { "slug": "leave-planner-2027", "guide": true, "name": "2027년 연차 붙여 쓰기 좋은 날" } ] },
+      { "slug": "leave-planner-2027", "guide": true, "name": "2027년 연차 붙여 쓰기 좋은 날" },
+      { "slug": "early-repayment", "category": "money", "name": "중도상환수수료" } ] },
     { "date": "2026-12-24", "items": [
       { "slug": "loan-limit", "category": "money", "name": "대출 한도 (DSR·LTV)" },
-      { "slug": "early-repayment", "category": "money", "name": "중도상환수수료" },
       { "slug": "loan-limit-by-salary", "guide": true, "name": "연봉별 대출 한도표" } ] },
     { "date": "2026-12-29", "items": [
       { "slug": "acquisition-tax", "category": "home", "name": "취득세" },
