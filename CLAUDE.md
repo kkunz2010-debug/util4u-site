@@ -10,7 +10,7 @@
 
 ## 명령
 - `npm run dev` 개발 / `npm run check` 타입·린트·테스트 / `npm run build` 빌드(Windows 프리페치 파일 보정 포함)
-- `npm run deploy` → deploy 브랜치 push. **사용자 승인 없이 실행 금지.**
+- `npm run deploy` → deploy 브랜치 push 후 Cloudways 자동 Pull·공개 확인("공개 완료"가 나와야 성공). Pull만 실패하면 `npm run pull`로 다시 시도. `.env.cloudways`(토큰)는 열거나 출력하지 않는다. **사용자 승인 없이 실행 금지.**
 
 ## 지켜야 할 것
 - 공개 연락처는 paikincome@gmail.com 만. 다른 이메일 노출 금지.

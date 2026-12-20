@@ -3,7 +3,7 @@
  *
  * 1) 테스트·린트·빌드
  * 2) out/ 결과물을 .deploy/ (deploy 브랜치 작업 폴더)에 덮어쓰기
- * 3) deploy 브랜치에 커밋 후 push → Cloudways "Deployment via Git"에서 Pull
+ * 3) deploy 브랜치에 커밋 후 push → scripts/pull.mjs 가 Cloudways Pull 과 공개 확인
  *
  * deploy 브랜치는 히스토리를 유지한다(강제 push 없음). Cloudways가 매번 pull만 하면 되도록.
  * 이 스크립트는 사용자 승인 후에만 실행한다.
@@ -55,4 +55,5 @@ const src = sh("git rev-parse --short HEAD");
 const stamp = new Date().toISOString().replace("T", " ").slice(0, 16);
 run(`git commit -q -m "deploy ${stamp} (source ${src})"`, WT);
 run(`git push -u origin ${BRANCH}`, WT);
-console.log("\n✓ deploy 브랜치 push 완료. Cloudways > Deployment via Git > Pull 을 누르면 반영됩니다.");
+console.log("\n✓ deploy 브랜치 push 완료.");
+run("node scripts/pull.mjs");
