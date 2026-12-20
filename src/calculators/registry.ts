@@ -63,6 +63,17 @@ export function calculatorsIn(category: string): CalculatorMeta[] {
   return CALCULATORS.filter((c) => c.category === category);
 }
 
+/**
+ * 계산기가 이 수보다 적은 분야 페이지는 내용이 얇아 Google이 안의 계산기 페이지와
+ * 중복으로 보기 쉽다(서치콘솔 "Google에서 사용자와 다른 표준을 선택함").
+ * 그런 분야 페이지는 noindex,follow 로 두고 사이트맵에서 뺀다. 계산기가 늘면 자동으로 다시 색인된다.
+ */
+export const MIN_INDEXED_CATEGORY_SIZE = 3;
+
+export function isThinCategory(category: string): boolean {
+  return calculatorsIn(category).length < MIN_INDEXED_CATEGORY_SIZE;
+}
+
 export function calcPath(c: Pick<CalculatorMeta, "category" | "slug">): string {
   return `/${c.category}/${c.slug}/`;
 }

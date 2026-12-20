@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ACTIVE_CATEGORIES, CALCULATORS, calcPath, calculatorsIn } from "@/calculators/registry";
+import { ACTIVE_CATEGORIES, CALCULATORS, calcPath, calculatorsIn, isThinCategory } from "@/calculators/registry";
 import { GUIDES, guidePath } from "@/guides/registry";
 import { SITE } from "@/content/site";
 
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = CALCULATORS.map((c) => c.updatedAt).sort().at(-1);
   return [
     { url: `${SITE.url}/`, lastModified: latest },
-    ...ACTIVE_CATEGORIES.map((c) => ({
+    ...ACTIVE_CATEGORIES.filter((c) => !isThinCategory(c.slug)).map((c) => ({
       url: `${SITE.url}/${c.slug}/`,
       lastModified: calculatorsIn(c.slug).map((x) => x.updatedAt).sort().at(-1),
     })),

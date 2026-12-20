@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ACTIVE_CATEGORIES, CALCULATORS, calcPath, getCalculatorBySlug } from "@/calculators/registry";
 import { HomeSearch } from "@/components/HomeSearch";
@@ -7,6 +8,10 @@ import { getCategory } from "@/content/categories";
 import { GUIDES, guidePath } from "@/guides/registry";
 import { SITE } from "@/content/site";
 import styles from "./home.module.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const PRINCIPLES = [
   { title: "공식 기준으로 계산", body: "국세청·국민건강보험공단 등 공식 자료를 기준으로 하고, 모든 계산기에 출처와 검증일을 적습니다." },
