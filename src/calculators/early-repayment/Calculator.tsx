@@ -9,7 +9,7 @@ import { comma, won } from "@/lib/format";
 export default function EarlyRepaymentCalculator() {
   const today = todayLocal();
   const [amount, setAmount] = useState(100_000_000);
-  const [rate, setRate] = useState("0.6");
+  const [rate, setRate] = useState("0.7");
   const [period, setPeriod] = useState<"3" | "2" | "1">("3");
   const [start, setStart] = useState(toYMDString(addMonths(today, -12)));
   const [maturity, setMaturity] = useState(toYMDString(addMonths(today, 12 * 29)));
@@ -22,7 +22,7 @@ export default function EarlyRepaymentCalculator() {
   return (
     <div>
       <MoneyInput id="amount" label="이번에 갚는 원금" value={amount} onChange={setAmount} quickMode="set" quick={[10_000_000, 50_000_000, 100_000_000, 300_000_000]} />
-      <NumberField id="rate" label="중도상환수수료율" value={rate} onChange={setRate} unit="%" help="약정서에 적힌 숫자를 넣으세요. 은행·상품마다 달라요." chips={["0.5", "0.6", "1.0", "1.2"].map((v) => ({ label: `${v}%`, value: v }))} />
+      <NumberField id="rate" label="중도상환수수료율" value={rate} onChange={setRate} unit="%" help="약정서에 적힌 숫자를 넣으세요. 2025년 1월 12일까지 받은 대출은 요율이 더 높은 편이에요." chips={["0.6", "0.7", "0.95", "1.2", "1.4"].map((v) => ({ label: `${v}%`, value: v }))} />
       <div className="field">
         <span className="field-label">수수료 부과기간</span>
         <Segmented label="부과기간" value={period} onChange={setPeriod} options={[{ value: "3", label: "3년" }, { value: "2", label: "2년" }, { value: "1", label: "1년" }]} />

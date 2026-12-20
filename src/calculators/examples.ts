@@ -30,6 +30,12 @@ const sms = textStats(SMS);
 const INTRO = "고객 문의 응답 시간을 줄이기 위해 답변 양식 12개를 만들었습니다.";
 const intro = textStats(INTRO);
 
+/** 1억 원을 빌려 mo개월 뒤 모두 갚을 때 (부과기간 3년) */
+const repayFee = (ratePct: number, mo: number) => {
+  const start = { y: 2026, m: 1, d: 1 };
+  return earlyRepaymentFee({ amount: 100_000_000, ratePct, start, maturity: addMonths(start, 360), repay: addMonths(start, mo), periodYears: 3 });
+};
+
 /** 1,234만 원 (만 원 미만 반올림) */
 const man = (n: number) => `${comma(Math.round(n / 10_000))}만 원`;
 const ye = (o: Partial<typeof EMPTY_YEAR_END>) => yearEndTax({ ...EMPTY_YEAR_END, ...o });
@@ -114,18 +120,30 @@ export const EXAMPLES: Record<string, Example[]> = {
   ],
   "early-repayment": [
     {
-      title: "1억 원을 1년 뒤 갚으면 수수료가 얼마나 줄어요?",
-      body: ["수수료율 1.2%, 부과기간 3년 대출을 1억 원 받은 경우예요. 일찍 갚을수록 비싸고, 3년이 지나면 0원이에요."],
+      title: "언제 받은 대출인지에 따라 수수료가 얼마나 다른가요?",
+      body: ["1억 원을 대출받고 1년 뒤 모두 갚으면 2025년 1월 개편 전 대출은 80만~93만 원대, 개편 뒤 대출은 47만~63만 원대입니다. 우리은행 가계 부동산담보대출 요율로 계산했어요."],
       table: {
-        caption: "수수료율 1.2%, 원금 1억 원 (단위: 원)",
-        head: ["갚는 시점", "남은 일수", "수수료"],
-        rows: [0, 6, 12, 24, 30, 36].map((mo) => {
-          const st = { y: 2026, m: 1, d: 1 };
-          const r = earlyRepaymentFee({ amount: 100_000_000, ratePct: 1.2, start: st, maturity: { y: 2056, m: 1, d: 1 }, repay: addMonths(st, mo), periodYears: 3 });
-          return [mo === 0 ? "실행 당일" : `${mo}개월 뒤`, comma(r.remainDays), comma(r.fee)];
-        }),
+        caption: "우리은행 요율, 원금 1억 원을 1년 뒤 상환 (2026년 12월 20일 확인)",
+        head: ["대출받은 때", "고정금리", "변동금리"],
+        rows: ([["2025년 1월 12일까지", 1.4, 1.2], ["2025년 1월 13일부터", 0.74, 0.74], ["2025년 10월 1일부터", 0.73, 0.73], ["2026년 1월 1일부터", 0.71, 0.95]] as const).map(
+          ([when, fixed, floating]) => [when, `${fixed}% · ${comma(repayFee(fixed, 12).fee)}원`, `${floating}% · ${comma(repayFee(floating, 12).fee)}원`],
+        ),
       },
-      after: ["수수료율이 0.6%라면 위 금액이 정확히 절반이에요. 갈아타기 전에 새 대출의 이자 절감액과 비교해 보세요."],
+      after: ["은행마다 요율이 다르므로 내 약정서의 숫자를 넣어야 정확합니다. 우리은행은 2026년부터 변동금리 요율이 고정금리보다 높지만, 다른 은행은 반대일 수 있습니다."],
+    },
+    {
+      title: "1억 원을 갚는 시점에 따라 수수료가 얼마나 줄어드나요?",
+      body: ["수수료는 남은 일수에 비례해 줄고, 3년이 되는 날 0원이 됩니다. 요율 0.7%와 개편 전 수준인 1.4%를 나란히 비교했어요."],
+      table: {
+        caption: "부과기간 3년, 원금 1억 원 (단위: 원)",
+        head: ["갚는 시점", "남은 일수", "0.7%", "1.4%"],
+        rows: [0, 6, 12, 24, 30, 36].map((mo) => [
+          mo === 0 ? "실행 당일" : `${mo}개월 뒤`,
+          comma(repayFee(0.7, mo).remainDays),
+          comma(repayFee(0.7, mo).fee),
+          comma(repayFee(1.4, mo).fee),
+        ]),
+      },
     },
   ],
   "car-tax": [
