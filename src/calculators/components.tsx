@@ -11,6 +11,7 @@ import AnnualLeaveCalculator from "./annual-leave/Calculator";
 import VatCalculator from "./vat/Calculator";
 import LoanCalculator from "./loan/Calculator";
 import EarlyRepaymentCalculator from "./early-repayment/Calculator";
+import LoanLimitCalculator from "./loan-limit/Calculator";
 import SavingsCalculator from "./savings/Calculator";
 import BrokerageCalculator from "./brokerage/Calculator";
 import AreaCalculator from "./area/Calculator";
@@ -40,6 +41,7 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   vat: VatCalculator,
   loan: LoanCalculator,
   "early-repayment": EarlyRepaymentCalculator,
+  "loan-limit": LoanLimitCalculator,
   savings: SavingsCalculator,
   brokerage: BrokerageCalculator,
   area: AreaCalculator,

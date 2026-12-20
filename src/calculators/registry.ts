@@ -32,6 +32,7 @@ import { meta as ordinaryWage } from "./ordinary-wage/meta";
 import { meta as businessDays } from "./business-days/meta";
 import { meta as holidays } from "./holidays/meta";
 import { meta as earlyRepayment } from "./early-repayment/meta";
+import { meta as loanLimit } from "./loan-limit/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -41,7 +42,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   yearEndTax, cardDeduction, rentCredit,
   salary, insurance, hourlyWage, severance, annualLeave,
   freelancerTax, vat,
-  loan, earlyRepayment, savings,
+  loan, loanLimit, earlyRepayment, savings,
   brokerage, area,
   dday, koreanAge, bmi,
   percent, charCount,

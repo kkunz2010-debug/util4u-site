@@ -8,6 +8,7 @@ import { addMonths, formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 import { earlyRepaymentFee } from "@/lib/calc/early-repayment";
+import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
@@ -144,6 +145,21 @@ export const EXAMPLES: Record<string, Example[]> = {
           comma(repayFee(1.4, mo).fee),
         ]),
       },
+    },
+  ],
+  "loan-limit": [
+    {
+      title: "연봉이 같아도 사는 집값에 따라 한도가 달라져요",
+      body: ["서울(규제지역) 무주택자가 연소득 8천만 원, 금리 4%, 30년으로 은행에서 받는 경우예요. 집값이 낮으면 LTV가, 높으면 DSR이 한도를 정합니다."],
+      table: {
+        caption: "규제지역, 기존 대출 없음 (단위: 원)",
+        head: ["집값", "LTV 한도", "DSR 한도", "최종 한도"],
+        rows: [500_000_000, 800_000_000, 1_200_000_000, 2_000_000_000].map((p) => {
+          const r = loanLimit({ price: p, region: "regulated", firstTime: false, income: 80_000_000, existingAnnual: 0, ratePct: 4, years: 30, bank: true });
+          return [comma(p), comma(r.ltvLimit), comma(r.dsrLimit), comma(r.limit)];
+        }),
+      },
+      after: ["집값이 10억 원 안팎을 넘으면 LTV가 아니라 소득(DSR)이 한도를 정해서, 집값이 더 올라도 한도는 그대로예요. 한도를 키우려면 대출 기간이나 기존 대출 상환을 조정해야 합니다."],
     },
   ],
   "car-tax": [
