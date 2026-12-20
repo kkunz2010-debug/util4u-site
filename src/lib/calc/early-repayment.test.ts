@@ -24,5 +24,7 @@ describe("중도상환수수료", () => {
   });
   it("실행 당일 상환이면 수수료율 그대로", () => {
     expect(earlyRepaymentFee({ ...base, repay: d("2026-01-01") }).fee).toBe(1_200_000);
+    expect(earlyRepaymentFee({ ...base, ratePct: 0.7, repay: d("2026-01-01") }).fee).toBe(700_000);
+    expect(earlyRepaymentFee({ ...base, ratePct: 1.4, repay: d("2026-01-01") }).fee).toBe(1_400_000);
   });
 });
