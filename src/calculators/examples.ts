@@ -8,6 +8,7 @@ import { addMonths, formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 import { earlyRepaymentFee } from "@/lib/calc/early-repayment";
+import { acquisitionTax } from "@/lib/calc/acquisition-tax";
 import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
@@ -160,6 +161,21 @@ export const EXAMPLES: Record<string, Example[]> = {
         }),
       },
       after: ["집값이 10억 원 안팎을 넘으면 LTV가 아니라 소득(DSR)이 한도를 정해서, 집값이 더 올라도 한도는 그대로예요. 한도를 키우려면 대출 기간이나 기존 대출 상환을 조정해야 합니다."],
+    },
+  ],
+  "acquisition-tax": [
+    {
+      title: "집값별로 내는 취득세는 이만큼이에요",
+      body: ["전용 84㎡ 이하 1주택을 살 때 집값별 세금이에요. 6억 원을 넘으면 세율이 조금씩 올라 9억 원부터 3%가 됩니다."],
+      table: {
+        caption: "1주택, 전용 85㎡ 이하 (단위: 원)",
+        head: ["집값", "취득세", "지방교육세", "합계"],
+        rows: [400_000_000, 600_000_000, 750_000_000, 900_000_000, 1_200_000_000].map((p) => {
+          const r = acquisitionTax({ price: p, houses: 1, adjusted: false, temporary: false, area: 84 });
+          return [comma(p), comma(r.acquisition), comma(r.education), comma(r.total)];
+        }),
+      },
+      after: ["같은 10억 원 집도 조정대상지역에서 2주택자가 사면 취득세만 8%인 8,000만 원이에요. 보유 주택 수와 지역을 먼저 확인하세요."],
     },
   ],
   "car-tax": [
