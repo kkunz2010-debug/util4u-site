@@ -13,6 +13,7 @@ import LoanCalculator from "./loan/Calculator";
 import EarlyRepaymentCalculator from "./early-repayment/Calculator";
 import LoanLimitCalculator from "./loan-limit/Calculator";
 import AcquisitionTaxCalculator from "./acquisition-tax/Calculator";
+import RentConversionCalculator from "./rent-conversion/Calculator";
 import SavingsCalculator from "./savings/Calculator";
 import BrokerageCalculator from "./brokerage/Calculator";
 import AreaCalculator from "./area/Calculator";
@@ -44,6 +45,7 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "early-repayment": EarlyRepaymentCalculator,
   "loan-limit": LoanLimitCalculator,
   "acquisition-tax": AcquisitionTaxCalculator,
+  "rent-conversion": RentConversionCalculator,
   savings: SavingsCalculator,
   brokerage: BrokerageCalculator,
   area: AreaCalculator,

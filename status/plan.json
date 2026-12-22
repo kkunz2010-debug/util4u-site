@@ -29,9 +29,9 @@
       { "slug": "loan-limit", "category": "money", "name": "대출 한도 (DSR·LTV)" },
       { "slug": "loan-limit-by-salary", "guide": true, "name": "연봉별 대출 한도표" } ] },
     { "date": "2026-12-22", "items": [
-      { "slug": "acquisition-tax", "category": "home", "name": "취득세" } ] },
+      { "slug": "acquisition-tax", "category": "home", "name": "취득세" },
+      { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" } ] },
     { "date": "2026-12-29", "items": [
-      { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" },
       { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" } ] },
     { "date": "2026-12-31", "items": [
       { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" },

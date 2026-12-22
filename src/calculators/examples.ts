@@ -9,6 +9,7 @@ import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 import { earlyRepaymentFee } from "@/lib/calc/early-repayment";
 import { acquisitionTax } from "@/lib/calc/acquisition-tax";
+import { depositToMonthly, legalCapPct } from "@/lib/calc/rent-conversion";
 import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
 import { dependentIncome } from "@/lib/calc/dependent";
@@ -176,6 +177,18 @@ export const EXAMPLES: Record<string, Example[]> = {
         }),
       },
       after: ["같은 10억 원 집도 조정대상지역에서 2주택자가 사면 취득세만 8%인 8,000만 원이에요. 보유 주택 수와 지역을 먼저 확인하세요."],
+    },
+  ],
+  "rent-conversion": [
+    {
+      title: "보증금을 줄이면 월세는 이만큼이에요",
+      body: ["법정 상한 전환율로 보증금을 줄였을 때 받을 수 있는 월세 최대치예요. 상한을 넘기면 초과분을 돌려받을 수 있습니다."],
+      table: {
+        caption: `전환율 ${legalCapPct()}% 기준 (단위: 원)`,
+        head: ["줄이는 보증금", "월세 상한"],
+        rows: [50_000_000, 100_000_000, 200_000_000, 300_000_000].map((d) => [comma(d), comma(depositToMonthly(d, legalCapPct()))]),
+      },
+      after: ["기준금리가 오르면 상한도 같이 올라갑니다. 다만 이미 맺은 계약의 월세가 자동으로 오르지는 않아요."],
     },
   ],
   "car-tax": [
