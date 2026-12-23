@@ -12,6 +12,7 @@ import { acquisitionTax } from "@/lib/calc/acquisition-tax";
 import { depositToMonthly, legalCapPct } from "@/lib/calc/rent-conversion";
 import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
+import { fuelCost } from "@/lib/calc/fuel-cost";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
@@ -189,6 +190,22 @@ export const EXAMPLES: Record<string, Example[]> = {
         rows: [50_000_000, 100_000_000, 200_000_000, 300_000_000].map((d) => [comma(d), comma(depositToMonthly(d, legalCapPct()))]),
       },
       after: ["기준금리가 오르면 상한도 같이 올라갑니다. 다만 이미 맺은 계약의 월세가 자동으로 오르지는 않아요."],
+    },
+  ],
+  "fuel-cost": [
+    {
+      title: "월 1,000km 타면 이만큼 들어요",
+      body: ["휘발유 1,834원/L, 경유 1,824원/L, 전기차 공공 급속 347.2원/kWh를 기준으로 계산했습니다."],
+      table: {
+        caption: "월 1,000km 주행 기준 (단위: 원)",
+        head: ["차종", "연비·전비", "월 비용", "1km당"],
+        rows: [
+          ["휘발유차", "12km/L", fuelCost({ monthlyKm: 1000, efficiency: 12, unitPrice: 1834 })],
+          ["경유차", "14km/L", fuelCost({ monthlyKm: 1000, efficiency: 14, unitPrice: 1824 })],
+          ["전기차", "5km/kWh", fuelCost({ monthlyKm: 1000, efficiency: 5, unitPrice: 347.2 })],
+        ].map(([n, e, r]) => [n as string, e as string, comma((r as ReturnType<typeof fuelCost>).monthly), comma((r as ReturnType<typeof fuelCost>).perKm)]),
+      },
+      after: ["집 완속 충전은 단가가 더 낮을 수 있어요. 실제 단가를 넣어 다시 계산해 보세요."],
     },
   ],
   "car-tax": [

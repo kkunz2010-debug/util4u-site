@@ -32,9 +32,9 @@
       { "slug": "acquisition-tax", "category": "home", "name": "취득세" },
       { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" } ] },
     { "date": "2026-12-23", "items": [
-      { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" } ] },
+      { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" },
+      { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" } ] },
     { "date": "2026-12-31", "items": [
-      { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" },
       { "slug": "qr-code", "category": "tools", "name": "QR코드 만들기" },
       { "slug": "fuel-vs-ev", "guide": true, "name": "휘발유·하이브리드·전기차 비용 비교" } ] },
     { "date": "2027-01-05", "note": "2027년 요율 점검을 함께 진행", "items": [

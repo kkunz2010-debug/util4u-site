@@ -17,7 +17,8 @@ const PRINCIPLES = [
 export default function Home() {
   const counts = Object.fromEntries(ACTIVE_CATEGORIES.map((c) => [c.slug, CALCULATORS.filter((x) => x.category === c.slug).length]));
   const featured = getCalculatorBySlug("freelancer-tax");
-  const latest = CALCULATORS.filter((c) => c.isNew).concat(CALCULATORS.filter((c) => !c.isNew)).slice(0, 8);
+  // shortcut: 등록일 필드가 없어 updatedAt 최신순. 예전 계산기를 재검증해 위로 올라오면 곤란할 때 addedAt 추가
+  const latest = [...CALCULATORS].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 8);
 
   return (
     <div className="container">
