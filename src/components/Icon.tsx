@@ -29,6 +29,7 @@ const PATHS = {
   scale: "M5.5 20h13a1 1 0 0 0 1-1.1l-1.4-11A1 1 0 0 0 17.1 7H6.9a1 1 0 0 0-1 .9l-1.4 11a1 1 0 0 0 1 1.1zM9 11a3 3 0 0 1 6 0M12 11l1.2-1.8",
   percent: "M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
   type: "M5 7V5h14v2M12 5v14M9 19h6",
+  qrCode: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM7 7h.01M17 7h.01M7 17h.01M14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
   ruler: "M3.5 16.5 16.5 3.5l4 4-13 13zM7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2",
   // UI
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
@@ -40,6 +41,7 @@ const PATHS = {
   arrowRight: "M5 12h14M13 6l6 6-6 6",
   chevronRight: "M9 6l6 6-6 6",
   copy: "M9 9h10v11H9zM5 15V4h10",
+  download: "M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14",
   share: "M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12",
   compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
 } as const;

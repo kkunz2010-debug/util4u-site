@@ -13,6 +13,7 @@ import { depositToMonthly, legalCapPct } from "@/lib/calc/rent-conversion";
 import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
 import { fuelCost } from "@/lib/calc/fuel-cost";
+import { ECC_LIST, buildVcardPayload, buildWifiPayload, generateQr } from "@/lib/calc/qr-code";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
@@ -61,6 +62,21 @@ const FAMILY: [string, Parameters<typeof inc>[0]][] = [
 const ow = (baseMonthly: number, extra: Partial<Parameters<typeof ordinaryWage>[0]> = {}) =>
   ordinaryWage({ mode: "monthly", baseMonthly, monthlyHours: 209, dailyHours: 8, workplaceSize: "5plus", year: 2026, ...extra });
 const feb2027Base = parseYMD("2027-02-05")!;
+
+const qrSample = (payload: string, ecc: "L" | "M" | "Q" | "H" = "M") => {
+  const r = generateQr(payload, { ecc, border: 4 });
+  if (!r.ok) throw new Error(r.error);
+  return r;
+};
+const qrWifiSample = buildWifiPayload({ ssid: "Cafe_Guest_5G", password: "welcome2026", auth: "WPA" });
+const qrVcardSample = buildVcardPayload({
+  name: "홍길동",
+  org: "유틸상사",
+  title: "팀장",
+  phone: "010-1234-5678",
+  email: "hong@example.com",
+});
+const qrLongUrl = "https://util4u.kr/tools/qr-code/?utm_source=print&utm_medium=poster";
 
 export const EXAMPLES: Record<string, Example[]> = {
   "business-days": [
@@ -206,6 +222,48 @@ export const EXAMPLES: Record<string, Example[]> = {
         ].map(([n, e, r]) => [n as string, e as string, comma((r as ReturnType<typeof fuelCost>).monthly), comma((r as ReturnType<typeof fuelCost>).perKm)]),
       },
       after: ["집 완속 충전은 단가가 더 낮을 수 있어요. 실제 단가를 넣어 다시 계산해 보세요."],
+    },
+  ],
+  "qr-code": [
+    {
+      title: "오류 복원율(L·M·Q·H)별 복구 범위와 코드 밀도 차이",
+      body: [
+        "ISO/IEC 18004 표준은 4단계 오류 복원율을 제공합니다. 복원율을 높이면 긁힘·오염에 강해지지만, 같은 링크를 담아도 격자(버전)가 더 촘촘해집니다.",
+      ],
+      table: {
+        caption: `같은 URL(${qrLongUrl.length}자) 기준 비교`,
+        head: ["복원율", "손상 복구", "최대 용량", "버전·격자"],
+        rows: ECC_LIST.map((s) => {
+          const r = qrSample(qrLongUrl, s.level);
+          return [`${s.level}`, `약 ${s.recoveryPct}%`, `${comma(s.maxBytes)}바이트`, `V${r.version} (${r.moduleCount}×${r.moduleCount})`];
+        }),
+      },
+      after: [
+        "명함이나 포스터 같은 일반 인쇄물은 기본값 M(약 15%)으로 충분합니다. 야외 표지판처럼 오염 가능성이 클 때만 Q나 H로 올리세요.",
+      ],
+    },
+    {
+      title: "용도별 QR코드 크기와 권장 최소 인쇄 크기",
+      body: [
+        "같은 오류 복원율 M 단계라도 링크보다 명함(vCard)처럼 항목이 많은 정보가 격자 칸 수가 크게 늘어납니다. 인쇄할 때는 격자가 촘촘할수록 출력 크기를 넉넉하게 잡아야 해요.",
+      ],
+      table: {
+        caption: "오류 복원율 M · 여백 4칸 기준 (실제 생성 결과)",
+        head: ["용도", "용량", "버전·격자", "권장 인쇄 크기"],
+        rows: (
+          [
+            ["짧은 웹 주소 (util4u.kr)", "https://util4u.kr"],
+            ["매장 손님용 와이파이", qrWifiSample],
+            ["명함 연락처 (vCard 5항목)", qrVcardSample],
+          ] as const
+        ).map(([label, sample]) => {
+          const r = qrSample(sample, "M");
+          return [label, `${r.byteLength}바이트`, `V${r.version} (${r.moduleCount}×${r.moduleCount})`, `${r.minPrintMm}mm 이상`];
+        }),
+      },
+      after: [
+        "명함에 넣는 vCard QR코드는 직함·회사·웹사이트를 모두 넣으면 3cm 이상 키워야 안정적으로 읽힙니다. 작은 공간에 인쇄할 때는 이름과 전화번호 등 핵심 항목만 남기는 편이 좋아요.",
+      ],
     },
   ],
   "car-tax": [

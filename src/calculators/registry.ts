@@ -36,6 +36,7 @@ import { meta as loanLimit } from "./loan-limit/meta";
 import { meta as acquisitionTax } from "./acquisition-tax/meta";
 import { meta as rentConversion } from "./rent-conversion/meta";
 import { meta as fuelCost } from "./fuel-cost/meta";
+import { meta as qrCode } from "./qr-code/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -48,7 +49,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   loan, loanLimit, earlyRepayment, savings,
   brokerage, acquisitionTax, rentConversion, area,
   dday, koreanAge, bmi,
-  percent, charCount,
+  percent, charCount, qrCode,
 ];
 
 /** 계산기가 하나라도 있는 분야만. 빈 분야는 메뉴·홈·주소 어디에도 만들지 않는다 */

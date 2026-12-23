@@ -30,7 +30,7 @@ export const CATEGORIES: Category[] = [
   { slug: "life", icon: "pulse", name: "건강·생활", 
     description: "키와 몸무게로 BMI와 정상 체중 범위를 확인하는 건강 계산기." },
   { slug: "tools", icon: "wrench", name: "도구·변환", 
-    description: "퍼센트 계산과 글자 수·바이트 세기 등 설치 없이 바로 쓰는 도구." },
+    description: "QR코드 만들기, 퍼센트 계산, 글자 수·바이트 세기 등 설치 없이 브라우저에서 바로 쓰는 도구." },
   { slug: "fun", icon: "dice", name: "재미", 
     description: "심리테스트, 재미로 보는 MBTI, 궁합, 운세, 퀴즈와 미니 게임." },
 ];

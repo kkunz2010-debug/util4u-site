@@ -15,6 +15,7 @@ import LoanLimitCalculator from "./loan-limit/Calculator";
 import AcquisitionTaxCalculator from "./acquisition-tax/Calculator";
 import RentConversionCalculator from "./rent-conversion/Calculator";
 import FuelCostCalculator from "./fuel-cost/Calculator";
+import QrCodeCalculator from "./qr-code/Calculator";
 import SavingsCalculator from "./savings/Calculator";
 import BrokerageCalculator from "./brokerage/Calculator";
 import AreaCalculator from "./area/Calculator";
@@ -54,6 +55,7 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   bmi: BmiCalculator,
   percent: PercentCalculator,
   "char-count": CharCountCalculator,
+  "qr-code": QrCodeCalculator,
   "year-end-tax": YearEndTaxCalculator,
   "card-deduction": CardDeductionCalculator,
   "rent-credit": RentCreditCalculator,
