@@ -10,7 +10,7 @@ type Kind = "gasoline" | "diesel" | "ev";
 const DEFAULT: Record<Kind, { eff: string; price: string }> = {
   gasoline: { eff: "12", price: String(FUEL_PRICE.gasoline) },
   diesel: { eff: "14", price: String(FUEL_PRICE.diesel) },
-  ev: { eff: "5", price: "347" },
+  ev: { eff: "5", price: String(EV_TIERS[3].price) },
 };
 
 export default function FuelCostCalculator() {
@@ -57,7 +57,7 @@ export default function FuelCostCalculator() {
           </>
         )}
       </div>
-      <p className="tiny" style={{ marginTop: 10 }}>기본값은 오피넷 전국 평균(2026년 12월 3주)과 공공 충전요금 개편안입니다. 실제 주유소·충전사업자 가격과 연비에 맞게 고쳐 쓰세요.</p>
+      <p className="tiny" style={{ marginTop: 10 }}>기본값은 오피넷 전국 평균(2026년 12월 3주)과 공공 충전요금(2026년 8월 시행 5단계) 기준입니다. 실제 주유소·충전사업자 가격과 연비에 맞게 고쳐 쓰세요.</p>
     </div>
   );
 }
