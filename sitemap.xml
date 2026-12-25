@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://util4u.kr/</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-25</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/work/</loc>
-<lastmod>2026-12-18</lastmod>
+<lastmod>2026-12-25</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tax/</loc>
@@ -95,6 +95,10 @@
 <url>
 <loc>https://util4u.kr/work/annual-leave/</loc>
 <lastmod>2026-12-11</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/work/unemployment/</loc>
+<lastmod>2026-12-25</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tax/freelancer-tax/</loc>
