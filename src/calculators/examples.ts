@@ -16,6 +16,7 @@ import { fuelCost } from "@/lib/calc/fuel-cost";
 import { ECC_LIST, buildVcardPayload, buildWifiPayload, generateQr } from "@/lib/calc/qr-code";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
+import { unemploymentBenefit } from "@/lib/calc/unemployment";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -571,6 +572,56 @@ export const EXAMPLES: Record<string, Example[]> = {
       body: [
         "2008년 9월 10일생을 예로 들어 볼게요. 2027년 1월 1일에 만 나이는 18세지만 연 나이는 19세예요. 그래서 술과 담배는 1월 1일부터 살 수 있어요.",
         "반면 민법에서 성년은 만 19세라서, 부모 동의 없이 혼자 계약하는 건 생일인 9월 10일부터 자유로워져요. 휴대폰 개통이나 월세 계약이 여기에 해당해요.",
+      ],
+    },
+  ],
+  unemployment: [
+    {
+      title: "2026년 vs 2027년 월급별 1일 구직급여와 총 수령액 비교",
+      body: [
+        "1일 8시간 근무·고용보험 가입기간 3~5년(만 50세 미만 180일) 기준으로 월급별 예상 수령액을 비교했습니다. 2026년에는 월 330만 원 이하가 하한액(66,048원), 월 341만 원 이상이 상한액(68,100원) 구간에 해당합니다.",
+      ],
+      table: {
+        caption: "주 40시간(1일 8시간)·가입 3~5년·50세 미만(180일) 기준",
+        head: ["퇴직 전 월급", "2026년 1일", "2026년 총액", "2027년 1일", "2027년 총액"],
+        rows: [2_500_000, 3_350_000, 4_000_000].map((w) => {
+          const r26 = unemploymentBenefit({ year: 2026, ageGroup: "under50", tenure: "3to5", monthlyWage: w, periodDays: 90, dailyHours: 8 });
+          const r27 = unemploymentBenefit({ year: 2027, ageGroup: "under50", tenure: "3to5", monthlyWage: w, periodDays: 90, dailyHours: 8 });
+          return [
+            `${comma(w / 10_000)}만 원`,
+            `${comma(r26.dailyBenefit)}원`,
+            `${comma(r26.totalBenefit)}원`,
+            `${comma(r27.dailyBenefit)}원`,
+            `${comma(r27.totalBenefit)}원`,
+          ];
+        }),
+      },
+      after: [
+        "2027년에는 최저임금(10,700원) 연동 하한액이 68,480원으로 올라 현행 시행령 상한액(68,100원)을 넘습니다. 법 제46조 제2항에 따라 하한액이 우선 적용되므로 8시간 근로자는 월급과 무관하게 1일 68,480원이 산출되며, 상한액 연동 시행령이 공포되면 고임금 구간 금액이 상향될 수 있어요.",
+      ],
+    },
+    {
+      title: "1일 4시간·6시간 단시간 근로자의 하한액 차이",
+      body: [
+        "단시간 근로자는 8시간 기준 하한액을 그대로 받지 않고, 근로계약서상 1일 소정근로시간에 비례해 하한액이 정해집니다. 2023년 12월 개정으로 3시간 이하를 4시간으로 쳐주던 규정도 폐지되어 실제 계약 시간만큼만 적용됩니다.",
+      ],
+      table: {
+        caption: "2026·2027년 1일 소정근로시간별 하한액 비교 (120일 기준)",
+        head: ["1일 소정근로시간", "2026년 1일 하한", "2026년 120일", "2027년 1일 하한", "2027년 120일"],
+        rows: [4, 6, 8].map((h) => {
+          const r26 = unemploymentBenefit({ year: 2026, ageGroup: "under50", tenure: "under1", monthlyWage: 1_000_000, dailyHours: h });
+          const r27 = unemploymentBenefit({ year: 2027, ageGroup: "under50", tenure: "under1", monthlyWage: 1_000_000, dailyHours: h });
+          return [
+            `${h}시간`,
+            `${comma(r26.lowerDaily)}원`,
+            `${comma(r26.lowerDaily * 120)}원`,
+            `${comma(r27.lowerDaily)}원`,
+            `${comma(r27.lowerDaily * 120)}원`,
+          ];
+        }),
+      },
+      after: [
+        "하루 4시간 근무자는 8시간 전일제 하한액의 절반, 6시간 근무자는 75% 수준입니다. 퇴사 전 근로계약서와 이직확인서에 적힌 1일 소정근로시간이 실제 근무 형태와 일치하는지 꼭 확인하세요.",
       ],
     },
   ],

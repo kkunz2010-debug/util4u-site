@@ -37,6 +37,7 @@ import { meta as acquisitionTax } from "./acquisition-tax/meta";
 import { meta as rentConversion } from "./rent-conversion/meta";
 import { meta as fuelCost } from "./fuel-cost/meta";
 import { meta as qrCode } from "./qr-code/meta";
+import { meta as unemployment } from "./unemployment/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -44,7 +45,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   holidays, businessDays, ordinaryWage, annualLeavePay,
   carTax, fuelCost, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
-  salary, insurance, hourlyWage, severance, annualLeave,
+  salary, insurance, hourlyWage, severance, annualLeave, unemployment,
   freelancerTax, vat,
   loan, loanLimit, earlyRepayment, savings,
   brokerage, acquisitionTax, rentConversion, area,
