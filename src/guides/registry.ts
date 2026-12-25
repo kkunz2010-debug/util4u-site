@@ -18,9 +18,10 @@ import { guide as savings } from "./savings-real-interest";
 import { guide as severance } from "./severance-examples";
 import { guide as insurance } from "./social-insurance-2027";
 import type { Guide } from "./types";
+import { guide as unemploymentTable } from "./unemployment-table";
 import { guide as holidayPay } from "./weekly-holiday-pay";
 
-export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv];
+export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable];
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);

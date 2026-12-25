@@ -39,7 +39,7 @@
       { "slug": "fuel-vs-ev", "guide": true, "name": "휘발유·하이브리드·전기차 비용 비교" } ] },
     { "date": "2026-12-25", "items": [
       { "slug": "unemployment", "category": "work", "name": "실업급여" } ] },
-    { "date": "2027-01-05", "note": "2027년 요율 점검을 함께 진행", "items": [
+    { "date": "2026-12-26", "items": [
       { "slug": "unemployment-table", "guide": true, "name": "월급별 실업급여표" } ] },
     { "date": "2027-01-08", "items": [
       { "slug": "earned-income-credit", "category": "benefit", "name": "근로·자녀장려금" },
