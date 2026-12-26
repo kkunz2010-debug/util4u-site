@@ -17,6 +17,7 @@ import { ECC_LIST, buildVcardPayload, buildWifiPayload, generateQr } from "@/lib
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 import { unemploymentBenefit } from "@/lib/calc/unemployment";
+import { earnedIncomeCredit } from "@/lib/calc/earned-income-credit";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -622,6 +623,65 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "하루 4시간 근무자는 8시간 전일제 하한액의 절반, 6시간 근무자는 75% 수준입니다. 퇴사 전 근로계약서와 이직확인서에 적힌 1일 소정근로시간이 실제 근무 형태와 일치하는지 꼭 확인하세요.",
+      ],
+    },
+  ],
+  "earned-income-credit": [
+    {
+      title: "2026년 귀속 vs 2027년 개정 연소득별 근로장려금 비교",
+      body: [
+        "재산 합계액 1억 7,000만 원 미만(감액 없음)·정기 신청 기준으로 가구 유형별 연소득에 따른 근로장려금을 비교했습니다. 2026년 12월 세법개정으로 2027년 귀속부터 소득 상한과 최대 지급액이 함께 올라갑니다.",
+      ],
+      table: {
+        caption: "재산 1억 7,000만 원 미만 · 정기 신청 기준 (단위: 원)",
+        head: ["가구 · 연소득", "2026년 귀속 (2027.5 신청)", "2027년 귀속 (개정 확대)", "차이"],
+        rows: (
+          [
+            ["단독 · 1,500만 원", "single", 15_000_000],
+            ["단독 · 2,300만 원", "single", 23_000_000],
+            ["홑벌이 · 2,500만 원", "singleEarner", 25_000_000],
+            ["맞벌이 · 1,750만 원", "dualEarner", 17_500_000],
+            ["맞벌이 · 3,500만 원", "dualEarner", 35_000_000],
+            ["맞벌이 · 4,600만 원", "dualEarner", 46_000_000],
+          ] as const
+        ).map(([label, household, earnedIncome]) => {
+          const r26 = earnedIncomeCredit({ year: 2026, household, earnedIncome, assets: 100_000_000 });
+          const r27 = earnedIncomeCredit({ year: 2027, household, earnedIncome, assets: 100_000_000 });
+          const diff = r27.eitc.finalAmount - r26.eitc.finalAmount;
+          return [
+            label,
+            r26.eitc.eligible ? `${comma(r26.eitc.finalAmount)}원` : "대상 아님",
+            r27.eitc.eligible ? `${comma(r27.eitc.finalAmount)}원` : "대상 아님",
+            diff > 0 ? `+${comma(diff)}원` : "0원",
+          ];
+        }),
+      },
+      after: [
+        "단독 2,300만 원이나 맞벌이 4,600만 원처럼 종전 기준에서는 탈락하던 구간도 2027년 귀속부터는 수급 대상에 포함됩니다. 맞벌이 1,750만 원은 평탄구간이 1,800만 원으로 넓어져 최대액 360만 원을 그대로 받아요.",
+      ],
+    },
+    {
+      title: "부양자녀 2명 가구의 근로·자녀장려금 합산과 재산 50% 감액 차이",
+      body: [
+        "만 18세 미만 부양자녀가 2명인 홑벌이 가구(2026년 귀속·정기 신청·자녀세액공제 미적용 기준)의 연소득별 수령액입니다. 근로장려금 상한(3,200만 원)을 넘어도 자녀장려금은 7,000만 원 미만까지 지급됩니다.",
+      ],
+      table: {
+        caption: "홑벌이 · 자녀 2명 · 2026년 귀속 기준 (단위: 원)",
+        head: ["연소득", "근로장려금", "자녀장려금 (2명)", "재산 1.7억 미만 합계", "재산 1.7억~2.4억 합계"],
+        rows: [12_000_000, 20_000_000, 30_000_000, 40_000_000, 60_000_000].map((earnedIncome) => {
+          const full = earnedIncomeCredit({ year: 2026, household: "singleEarner", earnedIncome, childrenCount: 2, assets: 100_000_000 });
+          const half = earnedIncomeCredit({ year: 2026, household: "singleEarner", earnedIncome, childrenCount: 2, assets: 180_000_000 });
+          return [
+            `${comma(earnedIncome / 10_000)}만 원`,
+            full.eitc.eligible ? `${comma(full.eitc.finalAmount)}원` : "0원",
+            `${comma(full.ctc.finalAmount)}원`,
+            `${comma(full.totalFinal)}원`,
+            `${comma(half.totalFinal)}원`,
+          ];
+        }),
+      },
+      after: [
+        "재산 합계액이 1억 7,000만 원을 넘으면 근로장려금과 자녀장려금이 모두 절반으로 줄어듭니다. 부채는 차감되지 않으므로 전세보증금과 예금·차량 시가표준액을 합쳐 기준선(1억 7,000만·2억 4,000만 원)을 미리 확인하세요.",
       ],
     },
   ],

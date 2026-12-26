@@ -22,7 +22,7 @@ export const CATEGORIES: Category[] = [
   { slug: "money", icon: "wallet", name: "금융·대출", 
     description: "상환 방식별 대출 이자와 예금·적금의 세후 만기 수령액을 계산하는 금융 계산기." },
   { slug: "benefit", icon: "landmark", name: "정부지원·복지", 
-    description: "근로장려금, 부모급여, 기초연금, 국민연금, 청년 적금 등 정부 지원금 계산과 자격 확인." },
+    description: "근로·자녀장려금 등 가구 소득과 재산 기준에 따라 정부 지원금 예상액과 수급 자격을 확인하는 계산기." },
   { slug: "car", icon: "car", name: "자동차", 
     description: "배기량과 등록 연도로 1년 자동차세를 구하고, 1월에 한꺼번에 낼 때 줄어드는 금액까지 확인하는 자동차 계산기." },
   { slug: "date", icon: "calendar", name: "날짜·시간", 

@@ -32,6 +32,7 @@ import OrdinaryWageCalculator from "./ordinary-wage/Calculator";
 import BusinessDaysCalculator from "./business-days/Calculator";
 import HolidaysCalculator from "./holidays/Calculator";
 import UnemploymentCalculator from "./unemployment/Calculator";
+import EarnedIncomeCreditCalculator from "./earned-income-credit/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -67,4 +68,5 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "business-days": BusinessDaysCalculator,
   holidays: HolidaysCalculator,
   unemployment: UnemploymentCalculator,
+  "earned-income-credit": EarnedIncomeCreditCalculator,
 };
