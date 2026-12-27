@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://util4u.kr/</loc>
-<lastmod>2026-12-26</lastmod>
+<lastmod>2026-12-27</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/work/</loc>
@@ -22,7 +22,7 @@
 </url>
 <url>
 <loc>https://util4u.kr/benefit/</loc>
-<lastmod>2026-12-26</lastmod>
+<lastmod>2026-12-27</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/car/</loc>
@@ -131,6 +131,10 @@
 <url>
 <loc>https://util4u.kr/benefit/earned-income-credit/</loc>
 <lastmod>2026-12-26</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/benefit/median-income/</loc>
+<lastmod>2026-12-27</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/home/brokerage/</loc>
