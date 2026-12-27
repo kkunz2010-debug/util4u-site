@@ -43,8 +43,7 @@
       { "slug": "unemployment-table", "guide": true, "name": "월급별 실업급여표" },
       { "slug": "earned-income-credit", "category": "benefit", "name": "근로·자녀장려금" } ] },
     { "date": "2026-12-27", "items": [
-      { "slug": "median-income", "category": "benefit", "name": "기준 중위소득" } ] },
-    { "date": "2027-01-08", "items": [
+      { "slug": "median-income", "category": "benefit", "name": "기준 중위소득" },
       { "slug": "earned-income-credit-table", "guide": true, "name": "가구 유형별 장려금표" } ] },
     { "date": "2027-01-12", "items": [
       { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },

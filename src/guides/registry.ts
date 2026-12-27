@@ -7,6 +7,7 @@ import { guide as annualLeave } from "./annual-leave-timeline";
 import { guide as brokerage } from "./brokerage-fee-table";
 import { guide as carTaxTable } from "./car-tax-table";
 import { guide as dualIncome } from "./dual-income-child-deduction";
+import { guide as earnedIncomeCreditTable } from "./earned-income-credit-table";
 import { guide as freelancer } from "./freelancer-withholding-2027";
 import { guide as fuelVsEv } from "./fuel-vs-ev";
 import { guide as leavePlanner } from "./leave-planner-2027";
@@ -21,7 +22,7 @@ import type { Guide } from "./types";
 import { guide as unemploymentTable } from "./unemployment-table";
 import { guide as holidayPay } from "./weekly-holiday-pay";
 
-export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable];
+export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable, earnedIncomeCreditTable];
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
