@@ -39,6 +39,7 @@ import { meta as fuelCost } from "./fuel-cost/meta";
 import { meta as qrCode } from "./qr-code/meta";
 import { meta as unemployment } from "./unemployment/meta";
 import { meta as earnedIncomeCredit } from "./earned-income-credit/meta";
+import { meta as medianIncome } from "./median-income/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -49,7 +50,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   salary, insurance, hourlyWage, severance, annualLeave, unemployment,
   freelancerTax, vat,
   loan, loanLimit, earlyRepayment, savings,
-  earnedIncomeCredit,
+  earnedIncomeCredit, medianIncome,
   brokerage, acquisitionTax, rentConversion, area,
   dday, koreanAge, bmi,
   percent, charCount, qrCode,

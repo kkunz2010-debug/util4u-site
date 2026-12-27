@@ -73,7 +73,7 @@ export const meta: CalculatorMeta = {
     },
   ],
   sources: EARNED_INCOME_CREDIT_META.sources,
-  related: ["year-end-tax", "dependent-check", "salary", "unemployment"],
+  related: ["median-income", "year-end-tax", "dependent-check", "salary"],
   updatedAt: "2026-12-26",
   isNew: true,
 };

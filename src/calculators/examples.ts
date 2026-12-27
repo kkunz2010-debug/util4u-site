@@ -18,6 +18,7 @@ import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 import { unemploymentBenefit } from "@/lib/calc/unemployment";
 import { earnedIncomeCredit } from "@/lib/calc/earned-income-credit";
+import { medianBase100, medianThreshold } from "@/lib/calc/median-income";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -682,6 +683,49 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "재산 합계액이 1억 7,000만 원을 넘으면 근로장려금과 자녀장려금이 모두 절반으로 줄어듭니다. 부채는 차감되지 않으므로 전세보증금과 예금·차량 시가표준액을 합쳐 기준선(1억 7,000만·2억 4,000만 원)을 미리 확인하세요.",
+      ],
+    },
+  ],
+  "median-income": [
+    {
+      title: "2027년 1~6인 가구 기준 중위소득과 기초생활보장 4대 급여 기준표",
+      body: [
+        "보건복지부고시 제2026-157호에 따른 2027년 1~6인 가구 기준 중위소득 100%와 생계(32%)·의료(40%)·주거(48%)·교육(50%) 급여 선정기준입니다. 모든 금액은 월 소득인정액 상한이며 전년 대비 6.70% 인상되었습니다.",
+      ],
+      table: {
+        caption: "2027년 기준 중위소득 및 급여별 선정기준 (월, 단위: 원)",
+        head: ["가구원 수", "기준 중위소득 100%", "생계급여 (32%)", "의료급여 (40%)", "주거급여 (48%)", "교육급여 (50%)"],
+        rows: [1, 2, 3, 4, 5, 6].map((sz) => [
+          `${sz}인 가구`,
+          `${comma(medianBase100(2027, sz))}원`,
+          `${comma(medianThreshold(2027, sz, 32))}원`,
+          `${comma(medianThreshold(2027, sz, 40))}원`,
+          `${comma(medianThreshold(2027, sz, 48))}원`,
+          `${comma(medianThreshold(2027, sz, 50))}원`,
+        ]),
+      },
+      after: [
+        "7인 가구 기준 중위소득은 10,152,665원이며, 8인 이상은 1명 늘어날 때마다 1,023,464원이 더해집니다. 생계급여는 선정기준에서 가구 소득인정액을 뺀 차액을 매월 현금으로 지급해요.",
+      ],
+    },
+    {
+      title: "2026년 vs 2027년 주요 복지 비율별 월 소득 상한 비교 (1인 · 4인 가구)",
+      body: [
+        "한부모가족 지원, 긴급복지, 산모·신생아 건강관리, 아이돌봄서비스 등 복지사업 공고에서 자주 쓰이는 비율(66%·75%·120%·150%·200%)의 2026년과 2027년 월 기준액을 비교했습니다.",
+      ],
+      table: {
+        caption: "1인·4인 가구 주요 비율별 월 기준액 비교 (단위: 원)",
+        head: ["비율", "1인 (2026년)", "1인 (2027년)", "4인 (2026년)", "4인 (2027년)"],
+        rows: [66, 75, 100, 120, 150, 200].map((pct) => [
+          `${pct}%`,
+          `${comma(medianThreshold(2026, 1, pct))}원`,
+          `${comma(medianThreshold(2027, 1, pct))}원`,
+          `${comma(medianThreshold(2026, 4, pct))}원`,
+          `${comma(medianThreshold(2027, 4, pct))}원`,
+        ]),
+      },
+      after: [
+        "2027년 4인 가구 기준 중위소득 150%는 월 1,039만 원(연 약 1억 2,474만 원)을 넘어섭니다. 2026년에 간발의 차로 탈락했던 가구라면 2027년 상향 기준에 해당하는지 다시 확인해 보세요.",
       ],
     },
   ],
