@@ -46,9 +46,9 @@
       { "slug": "median-income", "category": "benefit", "name": "기준 중위소득" },
       { "slug": "earned-income-credit-table", "guide": true, "name": "가구 유형별 장려금표" } ] },
     { "date": "2026-12-28", "items": [
-      { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" } ] },
+      { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },
+      { "slug": "housing-score", "category": "home", "name": "청약 가점" } ] },
     { "date": "2027-01-12", "items": [
-      { "slug": "housing-score", "category": "home", "name": "청약 가점" },
       { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" } ] },
     { "date": "2027-01-15", "items": [
       { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" },

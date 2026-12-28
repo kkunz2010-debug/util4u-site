@@ -20,6 +20,7 @@ import { unemploymentBenefit } from "@/lib/calc/unemployment";
 import { earnedIncomeCredit } from "@/lib/calc/earned-income-credit";
 import { medianBase100, medianThreshold } from "@/lib/calc/median-income";
 import { DEFAULT_GLOBAL_TAX_INPUT, globalIncomeTax } from "@/lib/calc/global-income-tax";
+import { housingScoreQuick } from "@/lib/calc/housing-score";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -805,6 +806,67 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "사업소득금액이 4,500만 원 이하라면 연금계좌 공제율이 15%로 유지되고, 노란우산공제도 연 500만~600만 원까지 소득공제를 받을 수 있습니다. 두 제도를 함께 활용하면 지방소득세 포함 230만 원 넘게 세금을 줄일 수 있으니 연말 전에 납입 한도를 점검하세요.",
+      ],
+    },
+  ],
+  "housing-score": [
+    {
+      title: "가구 유형별 대표 청약 가점 예시 (1인 · 신혼 · 자녀 · 부모 동거)",
+      body: [
+        "부양가족 수 1명당 5점씩 크게 벌어지기 때문에 같은 무주택·통장 기간이라도 가구 구성에 따라 총점 차이가 큽니다. 기혼 가구는 배우자 청약통장 2년 이상 보유(+3점) 기준으로 비교했습니다.",
+      ],
+      table: {
+        caption: "주택공급에 관한 규칙 별표 1 기준 (84점 만점)",
+        head: ["가구 예시", "무주택", "부양가족", "청약통장 (합산)", "총점"],
+        rows: (
+          [
+            ["만 32세 미혼 · 무주택 2년 · 통장 7년", { homelessBandId: 3, dependents: 0, accountBandId: 9, spouseAccountBand: "none" }],
+            ["신혼 2인 · 무주택 5년 · 통장 8년+배우자 2년+", { homelessBandId: 6, dependents: 1, accountBandId: 10, spouseAccountBand: "2yPlus" }],
+            ["3인(자녀 1) · 무주택 8년 · 통장 10년+배우자 2년+", { homelessBandId: 9, dependents: 2, accountBandId: 12, spouseAccountBand: "2yPlus" }],
+            ["4인(자녀 2) · 무주택 10년 · 통장 12년+배우자 2년+", { homelessBandId: 11, dependents: 3, accountBandId: 14, spouseAccountBand: "2yPlus" }],
+            ["5인(자녀 2·부모 1) · 무주택 15년+ · 통장 15년+", { homelessBandId: 16, dependents: 4, accountBandId: 17, spouseAccountBand: "2yPlus" }],
+          ] as const
+        ).map(([label, input]) => {
+          const r = housingScoreQuick(input);
+          return [
+            label,
+            `${r.homelessScore}점`,
+            `${r.dependentsCount}명 (${r.dependentsScore}점)`,
+            r.appliedSpouseBonus > 0
+              ? `${r.accountTotalScore}점 (${r.selfAccountScore}+${r.appliedSpouseBonus})`
+              : `${r.accountTotalScore}점`,
+            `${r.totalScore}점`,
+          ];
+        }),
+      },
+      after: [
+        "부양가족이 없는 1인 가구는 무주택 15년(32점)과 통장 15년(17점)을 모두 채워도 최고점이 54점입니다. 수도권 인기 단지 가점제 커트라인과 차이가 크다면 추첨제 물량(전용 85㎡ 초과 또는 비규제지역 중소형)을 함께 노리는 편이 현실적이에요.",
+      ],
+    },
+    {
+      title: "배우자 청약통장 합산 전·후 점수 변화 (최대 +3점 · 17점 상한)",
+      body: [
+        "본인 청약통장 가입기간에 배우자 통장 기간의 50%(1년 미만 +1점 · 1~2년 +2점 · 2년 이상 +3점)를 더했을 때의 최종 통장 점수입니다. 본인 점수가 15점 이상이면 합산 한도(17점)가 먼저 작동합니다.",
+      ],
+      table: {
+        caption: "민영주택 일반공급 가점제 기준 (최고 17점)",
+        head: ["본인 통장 가입기간", "배우자 없음", "배우자 1년 미만", "배우자 1~2년", "배우자 2년 이상"],
+        rows: [
+          { label: "5년 이상 ~ 6년 미만 (7점)", bandId: 7 },
+          { label: "10년 이상 ~ 11년 미만 (12점)", bandId: 12 },
+          { label: "13년 이상 ~ 14년 미만 (15점)", bandId: 15 },
+          { label: "14년 이상 ~ 15년 미만 (16점)", bandId: 16 },
+          { label: "15년 이상 (17점)", bandId: 17 },
+        ].map(({ label, bandId }) => [
+          label,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "none" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "under1y" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "1to2y" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "2yPlus" }).accountTotalScore}점`,
+        ]),
+      },
+      after: [
+        "본인 통장이 12년 이하라면 배우자가 2년 이상 통장을 유지했을 때 +3점을 온전히 받아 청약 기간 3년을 앞당기는 효과가 있습니다. 당첨 후 계약 체결 전에 배우자 통장을 해지하면 부적격 처리되니 순위확인서 발급과 통장 유지를 꼭 챙기세요.",
       ],
     },
   ],

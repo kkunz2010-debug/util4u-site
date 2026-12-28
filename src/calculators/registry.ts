@@ -41,6 +41,7 @@ import { meta as unemployment } from "./unemployment/meta";
 import { meta as earnedIncomeCredit } from "./earned-income-credit/meta";
 import { meta as medianIncome } from "./median-income/meta";
 import { meta as globalIncomeTax } from "./global-income-tax/meta";
+import { meta as housingScore } from "./housing-score/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -52,7 +53,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   freelancerTax, globalIncomeTax, vat,
   loan, loanLimit, earlyRepayment, savings,
   earnedIncomeCredit, medianIncome,
-  brokerage, acquisitionTax, rentConversion, area,
+  brokerage, acquisitionTax, rentConversion, housingScore, area,
   dday, koreanAge, bmi,
   percent, charCount, qrCode,
 ];

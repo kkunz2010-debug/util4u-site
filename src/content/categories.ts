@@ -18,7 +18,7 @@ export const CATEGORIES: Category[] = [
   { slug: "tax", icon: "receipt", name: "세금", 
     description: "종합소득세, 연말정산 환급금, 부양가족 자격, 신용카드·월세 공제, 프리랜서 3.3%·2.2% 원천징수, 부가세를 바로 계산하는 세금 계산기." },
   { slug: "home", icon: "house", name: "부동산·주거", 
-    description: "매매·전세·월세 중개보수(복비) 상한과 제곱미터·평 변환 등 집을 구할 때 쓰는 계산기." },
+    description: "청약 가점, 주택 취득세, 전월세 전환율, 매매·전세·월세 중개보수(복비), 제곱미터·평 변환 등 집을 구할 때 쓰는 계산기." },
   { slug: "money", icon: "wallet", name: "금융·대출", 
     description: "상환 방식별 대출 이자와 예금·적금의 세후 만기 수령액을 계산하는 금융 계산기." },
   { slug: "benefit", icon: "landmark", name: "정부지원·복지", 
