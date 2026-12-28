@@ -12,30 +12,35 @@ RewriteEngine On
 RewriteRule (^|/)\.(git|github|env) - [F,L]
 RewriteRule (^|/)README\.md$ - [F,L]
 
-# --- www → 루트 (http → https 는 Cloudways HTTPS Redirection 이 담당) ---
-RewriteCond %{HTTP_HOST} ^www\.util4u\.kr$ [NC]
+# --- www 및 Cloudways 임시 도메인 → 정식 도메인(util4u.kr) 301 ---
+RewriteCond %{HTTP_HOST} ^www\.util4u\.kr$ [NC,OR]
+RewriteCond %{HTTP_HOST} \.cloudwaysapps\.com$ [NC]
 RewriteRule ^ https://util4u.kr%{REQUEST_URI} [R=301,L]
+
+# --- index.html 직접 접근 → 표준 디렉터리 주소로 301 ---
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://util4u.kr/$1 [R=301,L]
 
 # --- 옛 사이트(WordPress /tools/...) 주소 301 이전 ---
 # 같은 목적의 새 계산기가 있는 주소만 옮긴다. 대응 계산기가 없는 옛 도구(이미지·타이머·QR 등)는
 # 엉뚱한 페이지로 보내면 Google이 soft 404로 보므로 그대로 404 처리하고, 새로 만들면 여기에 추가한다.
-RewriteRule ^tools/dday-calculator/?$ https://%{HTTP_HOST}/date/dday/ [R=301,L]
-RewriteRule ^tools/couple-dday-calculator/?$ https://%{HTTP_HOST}/date/dday/ [R=301,L]
-RewriteRule ^tools/baby-100-days-calculator/?$ https://%{HTTP_HOST}/date/dday/ [R=301,L]
-RewriteRule ^tools/wedding-anniversary-calculator/?$ https://%{HTTP_HOST}/date/dday/ [R=301,L]
-RewriteRule ^tools/military-discharge-calculator/?$ https://%{HTTP_HOST}/date/dday/ [R=301,L]
-RewriteRule ^tools/korean-age-calculator/?$ https://%{HTTP_HOST}/date/korean-age/ [R=301,L]
-RewriteRule ^tools/annual-leave-calculator/?$ https://%{HTTP_HOST}/work/annual-leave/ [R=301,L]
-RewriteRule ^tools/service-years-calculator/?$ https://%{HTTP_HOST}/work/severance/ [R=301,L]
-RewriteRule ^tools/work-hours-calculator/?$ https://%{HTTP_HOST}/work/hourly-wage/ [R=301,L]
-RewriteRule ^privacy-policy/?$ https://%{HTTP_HOST}/privacy/ [R=301,L]
-RewriteRule ^favorites/?$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^tools/dday-calculator/?$ https://util4u.kr/date/dday/ [R=301,L]
+RewriteRule ^tools/couple-dday-calculator/?$ https://util4u.kr/date/dday/ [R=301,L]
+RewriteRule ^tools/baby-100-days-calculator/?$ https://util4u.kr/date/dday/ [R=301,L]
+RewriteRule ^tools/wedding-anniversary-calculator/?$ https://util4u.kr/date/dday/ [R=301,L]
+RewriteRule ^tools/military-discharge-calculator/?$ https://util4u.kr/date/dday/ [R=301,L]
+RewriteRule ^tools/korean-age-calculator/?$ https://util4u.kr/date/korean-age/ [R=301,L]
+RewriteRule ^tools/annual-leave-calculator/?$ https://util4u.kr/work/annual-leave/ [R=301,L]
+RewriteRule ^tools/service-years-calculator/?$ https://util4u.kr/work/severance/ [R=301,L]
+RewriteRule ^tools/work-hours-calculator/?$ https://util4u.kr/work/hourly-wage/ [R=301,L]
+RewriteRule ^privacy-policy/?$ https://util4u.kr/privacy/ [R=301,L]
+RewriteRule ^favorites/?$ https://util4u.kr/ [R=301,L]
 # WordPress 잔여 주소
 RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|feed)(/|$) - [G,L]
-RewriteRule ^(sitemap_index|page-sitemap|tool-sitemap)\.xml$ https://%{HTTP_HOST}/sitemap.xml [R=301,L]
+RewriteRule ^(sitemap_index|page-sitemap|tool-sitemap)\.xml$ https://util4u.kr/sitemap.xml [R=301,L]
 
 # Cloudways 기본 안내 페이지(index.php)가 열리지 않게 홈으로
-RewriteRule ^index\.php$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^index\.php$ https://util4u.kr/ [R=301,L]
 
 # index.html 이 없는 폴더(배포 뒤 남은 빈 폴더, /_next/ 등) → 403 대신 404
 RewriteCond %{REQUEST_FILENAME} -d
@@ -46,7 +51,7 @@ RewriteRule ^ - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+RewriteRule ^(.*)$ https://util4u.kr/$1/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
