@@ -40,6 +40,7 @@ import { meta as qrCode } from "./qr-code/meta";
 import { meta as unemployment } from "./unemployment/meta";
 import { meta as earnedIncomeCredit } from "./earned-income-credit/meta";
 import { meta as medianIncome } from "./median-income/meta";
+import { meta as globalIncomeTax } from "./global-income-tax/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -48,7 +49,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   carTax, fuelCost, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
   salary, insurance, hourlyWage, severance, annualLeave, unemployment,
-  freelancerTax, vat,
+  freelancerTax, globalIncomeTax, vat,
   loan, loanLimit, earlyRepayment, savings,
   earnedIncomeCredit, medianIncome,
   brokerage, acquisitionTax, rentConversion, area,

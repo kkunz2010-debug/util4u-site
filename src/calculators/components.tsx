@@ -34,6 +34,7 @@ import HolidaysCalculator from "./holidays/Calculator";
 import UnemploymentCalculator from "./unemployment/Calculator";
 import EarnedIncomeCreditCalculator from "./earned-income-credit/Calculator";
 import MedianIncomeCalculator from "./median-income/Calculator";
+import GlobalIncomeTaxCalculator from "./global-income-tax/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -71,4 +72,5 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   unemployment: UnemploymentCalculator,
   "earned-income-credit": EarnedIncomeCreditCalculator,
   "median-income": MedianIncomeCalculator,
+  "global-income-tax": GlobalIncomeTaxCalculator,
 };

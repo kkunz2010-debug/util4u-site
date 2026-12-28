@@ -19,6 +19,7 @@ import { ordinaryWage } from "@/lib/calc/ordinary-wage";
 import { unemploymentBenefit } from "@/lib/calc/unemployment";
 import { earnedIncomeCredit } from "@/lib/calc/earned-income-credit";
 import { medianBase100, medianThreshold } from "@/lib/calc/median-income";
+import { DEFAULT_GLOBAL_TAX_INPUT, globalIncomeTax } from "@/lib/calc/global-income-tax";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -726,6 +727,84 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "2027년 4인 가구 기준 중위소득 150%는 월 1,039만 원(연 약 1억 2,474만 원)을 넘어섭니다. 2026년에 간발의 차로 탈락했던 가구라면 2027년 상향 기준에 해당하는지 다시 확인해 보세요.",
+      ],
+    },
+  ],
+  "global-income-tax": [
+    {
+      title: "프리랜서(940909) 연 수입별 종합소득세와 3.3% vs 2.2% 정산 비교",
+      body: [
+        "기타 자영업(940909, 단순경비율 4,000만 원 이하 64.1% · 초과분 49.7%) 본인 1명·표준세액공제 7만 원·전자신고 2만 원 기준입니다. 2026년 귀속(3.3% 원천징수)과 2027년 귀속(2.2% 원천징수)은 총 결정세액이 같고 5월 정산 금액만 달라집니다.",
+      ],
+      table: {
+        caption: "단순경비율(940909) · 본인 1명 · 지방소득세 포함 (단위: 원)",
+        head: ["연 수입금액", "과세표준", "총 결정세액", "2026년 (3.3%) 정산", "2027년 (2.2%) 정산"],
+        rows: [20_000_000, 30_000_000, 36_000_000, 50_000_000, 70_000_000].map((rev) => {
+          const r33 = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "simpleRate",
+            grossRevenue: rev,
+            presetCode: "940909",
+            prepaidMode: "auto33",
+          });
+          const r22 = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "simpleRate",
+            grossRevenue: rev,
+            presetCode: "940909",
+            prepaidMode: "auto22",
+          });
+          const fmt = (n: number) => (n < 0 ? `${comma(-n)} 환급` : n > 0 ? `${comma(n)} 납부` : "0원");
+          return [
+            `${comma(rev / 10_000)}만 원`,
+            comma(r33.taxBase),
+            comma(r33.totalFinalTax),
+            fmt(r33.totalPayable),
+            fmt(r22.totalPayable),
+          ];
+        }),
+      },
+      after: [
+        "연 수입 5,000만 원 프리랜서는 2026년(3.3%) 기준으로 환급이 나오지만, 2027년(2.2%) 기준에서는 미리 뗀 세금이 55만 원 적어져 오히려 추가 납부로 전환됩니다. 2027년 이후에는 매달 실수령액이 늘어난 만큼 5월 세금 납부 자금을 따로 모아 두는 편이 안전해요.",
+      ],
+    },
+    {
+      title: "노란우산공제 · 연금저축을 추가했을 때 줄어드는 종합소득세",
+      body: [
+        "연 매출 7,000만 원·실제 경비 2,500만 원(사업소득금액 4,500만 원, 본인 1명)인 개인사업자가 노란우산공제(한도 500만 원)와 연금저축·IRP를 활용했을 때의 절세 효과입니다. 소득공제는 한계세율(15% + 지방세 1.5%)만큼, 연금계좌 세액공제는 15%(지방세 포함 16.5%)만큼 세금이 줄어듭니다.",
+      ],
+      table: {
+        caption: "사업소득금액 4,500만 원 · 본인 1명 · 지방소득세 포함 (단위: 원)",
+        head: ["절세 항목", "총 결정세액", "절감 세액"],
+        rows: (
+          [
+            ["기본 공제만 적용", {}],
+            ["노란우산공제 500만 원 납입", { yellowUmbrella: 5_000_000 }],
+            ["연금저축 600만 원 납입", { pensionSavings: 6_000_000 }],
+            ["노란우산 500만 + 연금저축·IRP 900만", { yellowUmbrella: 5_000_000, pensionSavings: 6_000_000, irp: 3_000_000 }],
+          ] as [string, Partial<typeof DEFAULT_GLOBAL_TAX_INPUT>][]
+        ).map(([label, extra]) => {
+          const base = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "actual",
+            grossRevenue: 70_000_000,
+            actualExpense: 25_000_000,
+            prepaidMode: "none",
+          });
+          const cur = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "actual",
+            grossRevenue: 70_000_000,
+            actualExpense: 25_000_000,
+            prepaidMode: "none",
+            ...extra,
+          });
+          const saved = base.totalFinalTax - cur.totalFinalTax;
+          return [label, `${comma(cur.totalFinalTax)}원`, saved > 0 ? `−${comma(saved)}원` : "기준"];
+        }),
+      },
+      after: [
+        "사업소득금액이 4,500만 원 이하라면 연금계좌 공제율이 15%로 유지되고, 노란우산공제도 연 500만~600만 원까지 소득공제를 받을 수 있습니다. 두 제도를 함께 활용하면 지방소득세 포함 230만 원 넘게 세금을 줄일 수 있으니 연말 전에 납입 한도를 점검하세요.",
       ],
     },
   ],
