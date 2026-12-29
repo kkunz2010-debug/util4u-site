@@ -70,7 +70,7 @@ export const meta: CalculatorMeta = {
     { name: "DENSO WAVE QRcode.com — 버전과 데이터 용량(ISO/IEC 18004)", url: "https://www.qrcode.com/ko/about/version.html" },
     { name: "IETF RFC 2426 — vCard 3.0 명함 표준 규격", url: "https://datatracker.ietf.org/doc/html/rfc2426" },
   ],
-  related: ["char-count", "percent", "dday"],
+  related: ["image-compress", "char-count", "percent"],
   updatedAt: "2026-12-24",
   isNew: true,
 };

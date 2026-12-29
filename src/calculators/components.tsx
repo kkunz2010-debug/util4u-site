@@ -16,6 +16,7 @@ import AcquisitionTaxCalculator from "./acquisition-tax/Calculator";
 import RentConversionCalculator from "./rent-conversion/Calculator";
 import FuelCostCalculator from "./fuel-cost/Calculator";
 import QrCodeCalculator from "./qr-code/Calculator";
+import ImageCompressCalculator from "./image-compress/Calculator";
 import SavingsCalculator from "./savings/Calculator";
 import BrokerageCalculator from "./brokerage/Calculator";
 import AreaCalculator from "./area/Calculator";
@@ -62,6 +63,7 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   percent: PercentCalculator,
   "char-count": CharCountCalculator,
   "qr-code": QrCodeCalculator,
+  "image-compress": ImageCompressCalculator,
   "year-end-tax": YearEndTaxCalculator,
   "card-deduction": CardDeductionCalculator,
   "rent-credit": RentCreditCalculator,

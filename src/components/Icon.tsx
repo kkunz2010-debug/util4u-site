@@ -31,6 +31,7 @@ const PATHS = {
   percent: "M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
   type: "M5 7V5h14v2M12 5v14M9 19h6",
   qrCode: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM7 7h.01M17 7h.01M7 17h.01M14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z",
+  image: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8.5 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM20 15.5l-4.5-4.5L7 19.5",
   barChart: "M4 20h16M7 20v-6M12 20V8M17 20v-10",
   ruler: "M3.5 16.5 16.5 3.5l4 4-13 13zM7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2",
   // UI
@@ -44,6 +45,7 @@ const PATHS = {
   chevronRight: "M9 6l6 6-6 6",
   copy: "M9 9h10v11H9zM5 15V4h10",
   download: "M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14",
+  upload: "M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14",
   share: "M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12",
   compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
 } as const;
