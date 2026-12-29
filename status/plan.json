@@ -48,7 +48,7 @@
     { "date": "2026-12-28", "items": [
       { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },
       { "slug": "housing-score", "category": "home", "name": "청약 가점" } ] },
-    { "date": "2027-01-12", "items": [
+    { "date": "2026-12-29", "items": [
       { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" } ] },
     { "date": "2027-01-15", "items": [
       { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" },
