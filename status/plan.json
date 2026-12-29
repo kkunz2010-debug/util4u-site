@@ -49,9 +49,9 @@
       { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },
       { "slug": "housing-score", "category": "home", "name": "청약 가점" } ] },
     { "date": "2026-12-29", "items": [
-      { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" } ] },
+      { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" },
+      { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" } ] },
     { "date": "2027-01-15", "items": [
-      { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" },
       { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" },
       { "slug": "parental-leave-table", "guide": true, "name": "월급별 육아휴직 급여표" } ] },
     { "date": "2027-01-19", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [

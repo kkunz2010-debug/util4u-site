@@ -42,6 +42,7 @@ import { meta as earnedIncomeCredit } from "./earned-income-credit/meta";
 import { meta as medianIncome } from "./median-income/meta";
 import { meta as globalIncomeTax } from "./global-income-tax/meta";
 import { meta as housingScore } from "./housing-score/meta";
+import { meta as parentalLeave } from "./parental-leave/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -49,7 +50,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   holidays, businessDays, ordinaryWage, annualLeavePay,
   carTax, fuelCost, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
-  salary, insurance, hourlyWage, severance, annualLeave, unemployment,
+  salary, insurance, hourlyWage, severance, annualLeave, unemployment, parentalLeave,
   freelancerTax, globalIncomeTax, vat,
   loan, loanLimit, earlyRepayment, savings,
   earnedIncomeCredit, medianIncome,
