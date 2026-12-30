@@ -26,30 +26,32 @@
       { "slug": "leave-planner-2027", "guide": true, "name": "2027년 연차 붙여 쓰기 좋은 날" },
       { "slug": "early-repayment", "category": "money", "name": "중도상환수수료" } ] },
     { "date": "2026-12-21", "items": [
-      { "slug": "loan-limit", "category": "money", "name": "대출 한도 (DSR·LTV)" } ] },
-    { "date": "2026-12-24", "items": [
+      { "slug": "loan-limit", "category": "money", "name": "대출 한도 (DSR·LTV)" },
       { "slug": "loan-limit-by-salary", "guide": true, "name": "연봉별 대출 한도표" } ] },
-    { "date": "2026-12-29", "items": [
+    { "date": "2026-12-22", "items": [
       { "slug": "acquisition-tax", "category": "home", "name": "취득세" },
-      { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" },
-      { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" } ] },
-    { "date": "2026-12-31", "items": [
-      { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" },
+      { "slug": "rent-conversion", "category": "home", "name": "전월세 전환율" } ] },
+    { "date": "2026-12-23", "items": [
+      { "slug": "acquisition-tax-table", "guide": true, "name": "집값별 취득세표" },
+      { "slug": "fuel-cost", "category": "car", "name": "유류비·전기차 충전비" } ] },
+    { "date": "2026-12-24", "items": [
       { "slug": "qr-code", "category": "tools", "name": "QR코드 만들기" },
       { "slug": "fuel-vs-ev", "guide": true, "name": "휘발유·하이브리드·전기차 비용 비교" } ] },
-    { "date": "2027-01-05", "note": "2027년 요율 점검을 함께 진행", "items": [
-      { "slug": "unemployment", "category": "work", "name": "실업급여" },
-      { "slug": "unemployment-table", "guide": true, "name": "월급별 실업급여표" } ] },
-    { "date": "2027-01-08", "items": [
-      { "slug": "earned-income-credit", "category": "benefit", "name": "근로·자녀장려금" },
+    { "date": "2026-12-25", "items": [
+      { "slug": "unemployment", "category": "work", "name": "실업급여" } ] },
+    { "date": "2026-12-26", "items": [
+      { "slug": "unemployment-table", "guide": true, "name": "월급별 실업급여표" },
+      { "slug": "earned-income-credit", "category": "benefit", "name": "근로·자녀장려금" } ] },
+    { "date": "2026-12-27", "items": [
       { "slug": "median-income", "category": "benefit", "name": "기준 중위소득" },
       { "slug": "earned-income-credit-table", "guide": true, "name": "가구 유형별 장려금표" } ] },
-    { "date": "2027-01-12", "items": [
+    { "date": "2026-12-28", "items": [
       { "slug": "global-income-tax", "category": "tax", "name": "종합소득세" },
-      { "slug": "housing-score", "category": "home", "name": "청약 가점" },
-      { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" } ] },
-    { "date": "2027-01-15", "items": [
-      { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" },
+      { "slug": "housing-score", "category": "home", "name": "청약 가점" } ] },
+    { "date": "2026-12-29", "items": [
+      { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" },
+      { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" } ] },
+    { "date": "2026-12-30", "items": [
       { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" },
       { "slug": "parental-leave-table", "guide": true, "name": "월급별 육아휴직 급여표" } ] },
     { "date": "2027-01-19", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
@@ -70,7 +72,8 @@
     { "who": "Claude", "what": "프리랜서 2.2% 제외 대상을 법령으로 확인", "when": "1월 5일" },
     { "who": "Claude", "what": "2027년 월세 공제 한도 1,400만 원, 대중교통 카드공제 변경 확인", "when": "1월 5일" },
     { "who": "Claude", "what": "2027년 건강보험 상·하한액 고시 반영", "when": "1월 5일" },
-    { "who": "Claude", "what": "중도상환수수료 2027년 요율(우리은행 요율표) 반영", "when": "1월 5일" }
+    { "who": "Claude", "what": "중도상환수수료 2027년 요율(우리은행 요율표) 반영", "when": "1월 5일" },
+    { "who": "Claude", "what": "2027년 구직급여 상한액 시행령 개정(입법예고 제2026-446호) 공포 확정 여부 확인", "when": "1월 5일" }
   ],
   "searchConsole": [
     { "date": "12월 14일 확인 (옛 주소와 새 주소가 섞여 있음)", "indexed": 10 }

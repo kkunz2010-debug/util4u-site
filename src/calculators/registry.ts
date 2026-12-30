@@ -33,19 +33,31 @@ import { meta as businessDays } from "./business-days/meta";
 import { meta as holidays } from "./holidays/meta";
 import { meta as earlyRepayment } from "./early-repayment/meta";
 import { meta as loanLimit } from "./loan-limit/meta";
+import { meta as acquisitionTax } from "./acquisition-tax/meta";
+import { meta as rentConversion } from "./rent-conversion/meta";
+import { meta as fuelCost } from "./fuel-cost/meta";
+import { meta as qrCode } from "./qr-code/meta";
+import { meta as imageCompress } from "./image-compress/meta";
+import { meta as unemployment } from "./unemployment/meta";
+import { meta as earnedIncomeCredit } from "./earned-income-credit/meta";
+import { meta as medianIncome } from "./median-income/meta";
+import { meta as globalIncomeTax } from "./global-income-tax/meta";
+import { meta as housingScore } from "./housing-score/meta";
+import { meta as parentalLeave } from "./parental-leave/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
 export const CALCULATORS: CalculatorMeta[] = [
   holidays, businessDays, ordinaryWage, annualLeavePay,
-  carTax, dependentCheck,
+  carTax, fuelCost, dependentCheck,
   yearEndTax, cardDeduction, rentCredit,
-  salary, insurance, hourlyWage, severance, annualLeave,
-  freelancerTax, vat,
+  salary, insurance, hourlyWage, severance, annualLeave, unemployment, parentalLeave,
+  freelancerTax, globalIncomeTax, vat,
   loan, loanLimit, earlyRepayment, savings,
-  brokerage, area,
+  earnedIncomeCredit, medianIncome,
+  brokerage, acquisitionTax, rentConversion, housingScore, area,
   dday, koreanAge, bmi,
-  percent, charCount,
+  percent, charCount, qrCode, imageCompress,
 ];
 
 /** 계산기가 하나라도 있는 분야만. 빈 분야는 메뉴·홈·주소 어디에도 만들지 않는다 */

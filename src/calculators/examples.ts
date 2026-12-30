@@ -8,10 +8,19 @@ import { addMonths, formatKoreanDate, parseYMD } from "@/lib/date";
 import { comma } from "@/lib/format";
 import { EMPTY_YEAR_END, cardDeduction, rentCredit, yearEndTax } from "@/lib/calc/year-end";
 import { earlyRepaymentFee } from "@/lib/calc/early-repayment";
+import { acquisitionTax } from "@/lib/calc/acquisition-tax";
+import { depositToMonthly, legalCapPct } from "@/lib/calc/rent-conversion";
 import { loanLimit } from "@/lib/calc/loan-limit";
 import { carTax } from "@/lib/calc/car-tax";
+import { fuelCost } from "@/lib/calc/fuel-cost";
+import { ECC_LIST, buildVcardPayload, buildWifiPayload, generateQr } from "@/lib/calc/qr-code";
 import { dependentIncome } from "@/lib/calc/dependent";
 import { ordinaryWage } from "@/lib/calc/ordinary-wage";
+import { unemploymentBenefit } from "@/lib/calc/unemployment";
+import { earnedIncomeCredit } from "@/lib/calc/earned-income-credit";
+import { medianBase100, medianThreshold } from "@/lib/calc/median-income";
+import { DEFAULT_GLOBAL_TAX_INPUT, globalIncomeTax } from "@/lib/calc/global-income-tax";
+import { housingScoreQuick } from "@/lib/calc/housing-score";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 
 export interface Example {
@@ -58,6 +67,21 @@ const FAMILY: [string, Parameters<typeof inc>[0]][] = [
 const ow = (baseMonthly: number, extra: Partial<Parameters<typeof ordinaryWage>[0]> = {}) =>
   ordinaryWage({ mode: "monthly", baseMonthly, monthlyHours: 209, dailyHours: 8, workplaceSize: "5plus", year: 2026, ...extra });
 const feb2027Base = parseYMD("2027-02-05")!;
+
+const qrSample = (payload: string, ecc: "L" | "M" | "Q" | "H" = "M") => {
+  const r = generateQr(payload, { ecc, border: 4 });
+  if (!r.ok) throw new Error(r.error);
+  return r;
+};
+const qrWifiSample = buildWifiPayload({ ssid: "Cafe_Guest_5G", password: "welcome2026", auth: "WPA" });
+const qrVcardSample = buildVcardPayload({
+  name: "홍길동",
+  org: "유틸상사",
+  title: "팀장",
+  phone: "010-1234-5678",
+  email: "hong@example.com",
+});
+const qrLongUrl = "https://util4u.kr/tools/qr-code/?utm_source=print&utm_medium=poster";
 
 export const EXAMPLES: Record<string, Example[]> = {
   "business-days": [
@@ -160,6 +184,91 @@ export const EXAMPLES: Record<string, Example[]> = {
         }),
       },
       after: ["집값이 10억 원 안팎을 넘으면 LTV가 아니라 소득(DSR)이 한도를 정해서, 집값이 더 올라도 한도는 그대로예요. 한도를 키우려면 대출 기간이나 기존 대출 상환을 조정해야 합니다."],
+    },
+  ],
+  "acquisition-tax": [
+    {
+      title: "집값별로 내는 취득세는 이만큼이에요",
+      body: ["전용 84㎡ 이하 1주택을 살 때 집값별 세금이에요. 6억 원을 넘으면 세율이 조금씩 올라 9억 원부터 3%가 됩니다."],
+      table: {
+        caption: "1주택, 전용 85㎡ 이하 (단위: 원)",
+        head: ["집값", "취득세", "지방교육세", "합계"],
+        rows: [400_000_000, 600_000_000, 750_000_000, 900_000_000, 1_200_000_000].map((p) => {
+          const r = acquisitionTax({ price: p, houses: 1, adjusted: false, temporary: false, area: 84 });
+          return [comma(p), comma(r.acquisition), comma(r.education), comma(r.total)];
+        }),
+      },
+      after: ["같은 10억 원 집도 조정대상지역에서 2주택자가 사면 취득세만 8%인 8,000만 원이에요. 보유 주택 수와 지역을 먼저 확인하세요."],
+    },
+  ],
+  "rent-conversion": [
+    {
+      title: "보증금을 줄이면 월세는 이만큼이에요",
+      body: ["법정 상한 전환율로 보증금을 줄였을 때 받을 수 있는 월세 최대치예요. 상한을 넘기면 초과분을 돌려받을 수 있습니다."],
+      table: {
+        caption: `전환율 ${legalCapPct()}% 기준 (단위: 원)`,
+        head: ["줄이는 보증금", "월세 상한"],
+        rows: [50_000_000, 100_000_000, 200_000_000, 300_000_000].map((d) => [comma(d), comma(depositToMonthly(d, legalCapPct()))]),
+      },
+      after: ["기준금리가 오르면 상한도 같이 올라갑니다. 다만 이미 맺은 계약의 월세가 자동으로 오르지는 않아요."],
+    },
+  ],
+  "fuel-cost": [
+    {
+      title: "월 1,000km 타면 이만큼 들어요",
+      body: ["휘발유 1,834원/L, 경유 1,824원/L, 전기차 공공 급속 347.2원/kWh를 기준으로 계산했습니다."],
+      table: {
+        caption: "월 1,000km 주행 기준 (단위: 원)",
+        head: ["차종", "연비·전비", "월 비용", "1km당"],
+        rows: [
+          ["휘발유차", "12km/L", fuelCost({ monthlyKm: 1000, efficiency: 12, unitPrice: 1834 })],
+          ["경유차", "14km/L", fuelCost({ monthlyKm: 1000, efficiency: 14, unitPrice: 1824 })],
+          ["전기차", "5km/kWh", fuelCost({ monthlyKm: 1000, efficiency: 5, unitPrice: 347.2 })],
+        ].map(([n, e, r]) => [n as string, e as string, comma((r as ReturnType<typeof fuelCost>).monthly), comma((r as ReturnType<typeof fuelCost>).perKm)]),
+      },
+      after: ["집 완속 충전은 단가가 더 낮을 수 있어요. 실제 단가를 넣어 다시 계산해 보세요."],
+    },
+  ],
+  "qr-code": [
+    {
+      title: "오류 복원율(L·M·Q·H)별 복구 범위와 코드 밀도 차이",
+      body: [
+        "ISO/IEC 18004 표준은 4단계 오류 복원율을 제공합니다. 복원율을 높이면 긁힘·오염에 강해지지만, 같은 링크를 담아도 격자(버전)가 더 촘촘해집니다.",
+      ],
+      table: {
+        caption: `같은 URL(${qrLongUrl.length}자) 기준 비교`,
+        head: ["복원율", "손상 복구", "최대 용량", "버전·격자"],
+        rows: ECC_LIST.map((s) => {
+          const r = qrSample(qrLongUrl, s.level);
+          return [`${s.level}`, `약 ${s.recoveryPct}%`, `${comma(s.maxBytes)}바이트`, `V${r.version} (${r.moduleCount}×${r.moduleCount})`];
+        }),
+      },
+      after: [
+        "명함이나 포스터 같은 일반 인쇄물은 기본값 M(약 15%)으로 충분합니다. 야외 표지판처럼 오염 가능성이 클 때만 Q나 H로 올리세요.",
+      ],
+    },
+    {
+      title: "용도별 QR코드 크기와 권장 최소 인쇄 크기",
+      body: [
+        "같은 오류 복원율 M 단계라도 링크보다 명함(vCard)처럼 항목이 많은 정보가 격자 칸 수가 크게 늘어납니다. 인쇄할 때는 격자가 촘촘할수록 출력 크기를 넉넉하게 잡아야 해요.",
+      ],
+      table: {
+        caption: "오류 복원율 M · 여백 4칸 기준 (실제 생성 결과)",
+        head: ["용도", "용량", "버전·격자", "권장 인쇄 크기"],
+        rows: (
+          [
+            ["짧은 웹 주소 (util4u.kr)", "https://util4u.kr"],
+            ["매장 손님용 와이파이", qrWifiSample],
+            ["명함 연락처 (vCard 5항목)", qrVcardSample],
+          ] as const
+        ).map(([label, sample]) => {
+          const r = qrSample(sample, "M");
+          return [label, `${r.byteLength}바이트`, `V${r.version} (${r.moduleCount}×${r.moduleCount})`, `${r.minPrintMm}mm 이상`];
+        }),
+      },
+      after: [
+        "명함에 넣는 vCard QR코드는 직함·회사·웹사이트를 모두 넣으면 3cm 이상 키워야 안정적으로 읽힙니다. 작은 공간에 인쇄할 때는 이름과 전화번호 등 핵심 항목만 남기는 편이 좋아요.",
+      ],
     },
   ],
   "car-tax": [
@@ -467,6 +576,297 @@ export const EXAMPLES: Record<string, Example[]> = {
       body: [
         "2008년 9월 10일생을 예로 들어 볼게요. 2027년 1월 1일에 만 나이는 18세지만 연 나이는 19세예요. 그래서 술과 담배는 1월 1일부터 살 수 있어요.",
         "반면 민법에서 성년은 만 19세라서, 부모 동의 없이 혼자 계약하는 건 생일인 9월 10일부터 자유로워져요. 휴대폰 개통이나 월세 계약이 여기에 해당해요.",
+      ],
+    },
+  ],
+  unemployment: [
+    {
+      title: "2026년 vs 2027년 월급별 1일 구직급여와 총 수령액 비교",
+      body: [
+        "1일 8시간 근무·고용보험 가입기간 3~5년(만 50세 미만 180일) 기준으로 월급별 예상 수령액을 비교했습니다. 2026년에는 월 330만 원 이하가 하한액(66,048원), 월 341만 원 이상이 상한액(68,100원) 구간에 해당합니다.",
+      ],
+      table: {
+        caption: "주 40시간(1일 8시간)·가입 3~5년·50세 미만(180일) 기준",
+        head: ["퇴직 전 월급", "2026년 1일", "2026년 총액", "2027년 1일", "2027년 총액"],
+        rows: [2_500_000, 3_350_000, 4_000_000].map((w) => {
+          const r26 = unemploymentBenefit({ year: 2026, ageGroup: "under50", tenure: "3to5", monthlyWage: w, periodDays: 90, dailyHours: 8 });
+          const r27 = unemploymentBenefit({ year: 2027, ageGroup: "under50", tenure: "3to5", monthlyWage: w, periodDays: 90, dailyHours: 8 });
+          return [
+            `${comma(w / 10_000)}만 원`,
+            `${comma(r26.dailyBenefit)}원`,
+            `${comma(r26.totalBenefit)}원`,
+            `${comma(r27.dailyBenefit)}원`,
+            `${comma(r27.totalBenefit)}원`,
+          ];
+        }),
+      },
+      after: [
+        "2027년에는 최저임금(10,700원) 연동 하한액이 68,480원으로 올라 현행 시행령 상한액(68,100원)을 넘습니다. 법 제46조 제2항에 따라 하한액이 우선 적용되므로 8시간 근로자는 월급과 무관하게 1일 68,480원이 산출되며, 상한액 연동 시행령이 공포되면 고임금 구간 금액이 상향될 수 있어요.",
+      ],
+    },
+    {
+      title: "1일 4시간·6시간 단시간 근로자의 하한액 차이",
+      body: [
+        "단시간 근로자는 8시간 기준 하한액을 그대로 받지 않고, 근로계약서상 1일 소정근로시간에 비례해 하한액이 정해집니다. 2023년 12월 개정으로 3시간 이하를 4시간으로 쳐주던 규정도 폐지되어 실제 계약 시간만큼만 적용됩니다.",
+      ],
+      table: {
+        caption: "2026·2027년 1일 소정근로시간별 하한액 비교 (120일 기준)",
+        head: ["1일 소정근로시간", "2026년 1일 하한", "2026년 120일", "2027년 1일 하한", "2027년 120일"],
+        rows: [4, 6, 8].map((h) => {
+          const r26 = unemploymentBenefit({ year: 2026, ageGroup: "under50", tenure: "under1", monthlyWage: 1_000_000, dailyHours: h });
+          const r27 = unemploymentBenefit({ year: 2027, ageGroup: "under50", tenure: "under1", monthlyWage: 1_000_000, dailyHours: h });
+          return [
+            `${h}시간`,
+            `${comma(r26.lowerDaily)}원`,
+            `${comma(r26.lowerDaily * 120)}원`,
+            `${comma(r27.lowerDaily)}원`,
+            `${comma(r27.lowerDaily * 120)}원`,
+          ];
+        }),
+      },
+      after: [
+        "하루 4시간 근무자는 8시간 전일제 하한액의 절반, 6시간 근무자는 75% 수준입니다. 퇴사 전 근로계약서와 이직확인서에 적힌 1일 소정근로시간이 실제 근무 형태와 일치하는지 꼭 확인하세요.",
+      ],
+    },
+  ],
+  "earned-income-credit": [
+    {
+      title: "2026년 귀속 vs 2027년 개정 연소득별 근로장려금 비교",
+      body: [
+        "재산 합계액 1억 7,000만 원 미만(감액 없음)·정기 신청 기준으로 가구 유형별 연소득에 따른 근로장려금을 비교했습니다. 2026년 12월 세법개정으로 2027년 귀속부터 소득 상한과 최대 지급액이 함께 올라갑니다.",
+      ],
+      table: {
+        caption: "재산 1억 7,000만 원 미만 · 정기 신청 기준 (단위: 원)",
+        head: ["가구 · 연소득", "2026년 귀속 (2027.5 신청)", "2027년 귀속 (개정 확대)", "차이"],
+        rows: (
+          [
+            ["단독 · 1,500만 원", "single", 15_000_000],
+            ["단독 · 2,300만 원", "single", 23_000_000],
+            ["홑벌이 · 2,500만 원", "singleEarner", 25_000_000],
+            ["맞벌이 · 1,750만 원", "dualEarner", 17_500_000],
+            ["맞벌이 · 3,500만 원", "dualEarner", 35_000_000],
+            ["맞벌이 · 4,600만 원", "dualEarner", 46_000_000],
+          ] as const
+        ).map(([label, household, earnedIncome]) => {
+          const r26 = earnedIncomeCredit({ year: 2026, household, earnedIncome, assets: 100_000_000 });
+          const r27 = earnedIncomeCredit({ year: 2027, household, earnedIncome, assets: 100_000_000 });
+          const diff = r27.eitc.finalAmount - r26.eitc.finalAmount;
+          return [
+            label,
+            r26.eitc.eligible ? `${comma(r26.eitc.finalAmount)}원` : "대상 아님",
+            r27.eitc.eligible ? `${comma(r27.eitc.finalAmount)}원` : "대상 아님",
+            diff > 0 ? `+${comma(diff)}원` : "0원",
+          ];
+        }),
+      },
+      after: [
+        "단독 2,300만 원이나 맞벌이 4,600만 원처럼 종전 기준에서는 탈락하던 구간도 2027년 귀속부터는 수급 대상에 포함됩니다. 맞벌이 1,750만 원은 평탄구간이 1,800만 원으로 넓어져 최대액 360만 원을 그대로 받아요.",
+      ],
+    },
+    {
+      title: "부양자녀 2명 가구의 근로·자녀장려금 합산과 재산 50% 감액 차이",
+      body: [
+        "만 18세 미만 부양자녀가 2명인 홑벌이 가구(2026년 귀속·정기 신청·자녀세액공제 미적용 기준)의 연소득별 수령액입니다. 근로장려금 상한(3,200만 원)을 넘어도 자녀장려금은 7,000만 원 미만까지 지급됩니다.",
+      ],
+      table: {
+        caption: "홑벌이 · 자녀 2명 · 2026년 귀속 기준 (단위: 원)",
+        head: ["연소득", "근로장려금", "자녀장려금 (2명)", "재산 1.7억 미만 합계", "재산 1.7억~2.4억 합계"],
+        rows: [12_000_000, 20_000_000, 30_000_000, 40_000_000, 60_000_000].map((earnedIncome) => {
+          const full = earnedIncomeCredit({ year: 2026, household: "singleEarner", earnedIncome, childrenCount: 2, assets: 100_000_000 });
+          const half = earnedIncomeCredit({ year: 2026, household: "singleEarner", earnedIncome, childrenCount: 2, assets: 180_000_000 });
+          return [
+            `${comma(earnedIncome / 10_000)}만 원`,
+            full.eitc.eligible ? `${comma(full.eitc.finalAmount)}원` : "0원",
+            `${comma(full.ctc.finalAmount)}원`,
+            `${comma(full.totalFinal)}원`,
+            `${comma(half.totalFinal)}원`,
+          ];
+        }),
+      },
+      after: [
+        "재산 합계액이 1억 7,000만 원을 넘으면 근로장려금과 자녀장려금이 모두 절반으로 줄어듭니다. 부채는 차감되지 않으므로 전세보증금과 예금·차량 시가표준액을 합쳐 기준선(1억 7,000만·2억 4,000만 원)을 미리 확인하세요.",
+      ],
+    },
+  ],
+  "median-income": [
+    {
+      title: "2027년 1~6인 가구 기준 중위소득과 기초생활보장 4대 급여 기준표",
+      body: [
+        "보건복지부고시 제2026-157호에 따른 2027년 1~6인 가구 기준 중위소득 100%와 생계(32%)·의료(40%)·주거(48%)·교육(50%) 급여 선정기준입니다. 모든 금액은 월 소득인정액 상한이며 전년 대비 6.70% 인상되었습니다.",
+      ],
+      table: {
+        caption: "2027년 기준 중위소득 및 급여별 선정기준 (월, 단위: 원)",
+        head: ["가구원 수", "기준 중위소득 100%", "생계급여 (32%)", "의료급여 (40%)", "주거급여 (48%)", "교육급여 (50%)"],
+        rows: [1, 2, 3, 4, 5, 6].map((sz) => [
+          `${sz}인 가구`,
+          `${comma(medianBase100(2027, sz))}원`,
+          `${comma(medianThreshold(2027, sz, 32))}원`,
+          `${comma(medianThreshold(2027, sz, 40))}원`,
+          `${comma(medianThreshold(2027, sz, 48))}원`,
+          `${comma(medianThreshold(2027, sz, 50))}원`,
+        ]),
+      },
+      after: [
+        "7인 가구 기준 중위소득은 10,152,665원이며, 8인 이상은 1명 늘어날 때마다 1,023,464원이 더해집니다. 생계급여는 선정기준에서 가구 소득인정액을 뺀 차액을 매월 현금으로 지급해요.",
+      ],
+    },
+    {
+      title: "2026년 vs 2027년 주요 복지 비율별 월 소득 상한 비교 (1인 · 4인 가구)",
+      body: [
+        "한부모가족 지원, 긴급복지, 산모·신생아 건강관리, 아이돌봄서비스 등 복지사업 공고에서 자주 쓰이는 비율(66%·75%·120%·150%·200%)의 2026년과 2027년 월 기준액을 비교했습니다.",
+      ],
+      table: {
+        caption: "1인·4인 가구 주요 비율별 월 기준액 비교 (단위: 원)",
+        head: ["비율", "1인 (2026년)", "1인 (2027년)", "4인 (2026년)", "4인 (2027년)"],
+        rows: [66, 75, 100, 120, 150, 200].map((pct) => [
+          `${pct}%`,
+          `${comma(medianThreshold(2026, 1, pct))}원`,
+          `${comma(medianThreshold(2027, 1, pct))}원`,
+          `${comma(medianThreshold(2026, 4, pct))}원`,
+          `${comma(medianThreshold(2027, 4, pct))}원`,
+        ]),
+      },
+      after: [
+        "2027년 4인 가구 기준 중위소득 150%는 월 1,039만 원(연 약 1억 2,474만 원)을 넘어섭니다. 2026년에 간발의 차로 탈락했던 가구라면 2027년 상향 기준에 해당하는지 다시 확인해 보세요.",
+      ],
+    },
+  ],
+  "global-income-tax": [
+    {
+      title: "프리랜서(940909) 연 수입별 종합소득세와 3.3% vs 2.2% 정산 비교",
+      body: [
+        "기타 자영업(940909, 단순경비율 4,000만 원 이하 64.1% · 초과분 49.7%) 본인 1명·표준세액공제 7만 원·전자신고 2만 원 기준입니다. 2026년 귀속(3.3% 원천징수)과 2027년 귀속(2.2% 원천징수)은 총 결정세액이 같고 5월 정산 금액만 달라집니다.",
+      ],
+      table: {
+        caption: "단순경비율(940909) · 본인 1명 · 지방소득세 포함 (단위: 원)",
+        head: ["연 수입금액", "과세표준", "총 결정세액", "2026년 (3.3%) 정산", "2027년 (2.2%) 정산"],
+        rows: [20_000_000, 30_000_000, 36_000_000, 50_000_000, 70_000_000].map((rev) => {
+          const r33 = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "simpleRate",
+            grossRevenue: rev,
+            presetCode: "940909",
+            prepaidMode: "auto33",
+          });
+          const r22 = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "simpleRate",
+            grossRevenue: rev,
+            presetCode: "940909",
+            prepaidMode: "auto22",
+          });
+          const fmt = (n: number) => (n < 0 ? `${comma(-n)} 환급` : n > 0 ? `${comma(n)} 납부` : "0원");
+          return [
+            `${comma(rev / 10_000)}만 원`,
+            comma(r33.taxBase),
+            comma(r33.totalFinalTax),
+            fmt(r33.totalPayable),
+            fmt(r22.totalPayable),
+          ];
+        }),
+      },
+      after: [
+        "연 수입 5,000만 원 프리랜서는 2026년(3.3%) 기준으로 환급이 나오지만, 2027년(2.2%) 기준에서는 미리 뗀 세금이 55만 원 적어져 오히려 추가 납부로 전환됩니다. 2027년 이후에는 매달 실수령액이 늘어난 만큼 5월 세금 납부 자금을 따로 모아 두는 편이 안전해요.",
+      ],
+    },
+    {
+      title: "노란우산공제 · 연금저축을 추가했을 때 줄어드는 종합소득세",
+      body: [
+        "연 매출 7,000만 원·실제 경비 2,500만 원(사업소득금액 4,500만 원, 본인 1명)인 개인사업자가 노란우산공제(한도 500만 원)와 연금저축·IRP를 활용했을 때의 절세 효과입니다. 소득공제는 한계세율(15% + 지방세 1.5%)만큼, 연금계좌 세액공제는 15%(지방세 포함 16.5%)만큼 세금이 줄어듭니다.",
+      ],
+      table: {
+        caption: "사업소득금액 4,500만 원 · 본인 1명 · 지방소득세 포함 (단위: 원)",
+        head: ["절세 항목", "총 결정세액", "절감 세액"],
+        rows: (
+          [
+            ["기본 공제만 적용", {}],
+            ["노란우산공제 500만 원 납입", { yellowUmbrella: 5_000_000 }],
+            ["연금저축 600만 원 납입", { pensionSavings: 6_000_000 }],
+            ["노란우산 500만 + 연금저축·IRP 900만", { yellowUmbrella: 5_000_000, pensionSavings: 6_000_000, irp: 3_000_000 }],
+          ] as [string, Partial<typeof DEFAULT_GLOBAL_TAX_INPUT>][]
+        ).map(([label, extra]) => {
+          const base = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "actual",
+            grossRevenue: 70_000_000,
+            actualExpense: 25_000_000,
+            prepaidMode: "none",
+          });
+          const cur = globalIncomeTax({
+            ...DEFAULT_GLOBAL_TAX_INPUT,
+            mode: "actual",
+            grossRevenue: 70_000_000,
+            actualExpense: 25_000_000,
+            prepaidMode: "none",
+            ...extra,
+          });
+          const saved = base.totalFinalTax - cur.totalFinalTax;
+          return [label, `${comma(cur.totalFinalTax)}원`, saved > 0 ? `−${comma(saved)}원` : "기준"];
+        }),
+      },
+      after: [
+        "사업소득금액이 4,500만 원 이하라면 연금계좌 공제율이 15%로 유지되고, 노란우산공제도 연 500만~600만 원까지 소득공제를 받을 수 있습니다. 두 제도를 함께 활용하면 지방소득세 포함 230만 원 넘게 세금을 줄일 수 있으니 연말 전에 납입 한도를 점검하세요.",
+      ],
+    },
+  ],
+  "housing-score": [
+    {
+      title: "가구 유형별 대표 청약 가점 예시 (1인 · 신혼 · 자녀 · 부모 동거)",
+      body: [
+        "부양가족 수 1명당 5점씩 크게 벌어지기 때문에 같은 무주택·통장 기간이라도 가구 구성에 따라 총점 차이가 큽니다. 기혼 가구는 배우자 청약통장 2년 이상 보유(+3점) 기준으로 비교했습니다.",
+      ],
+      table: {
+        caption: "주택공급에 관한 규칙 별표 1 기준 (84점 만점)",
+        head: ["가구 예시", "무주택", "부양가족", "청약통장 (합산)", "총점"],
+        rows: (
+          [
+            ["만 32세 미혼 · 무주택 2년 · 통장 7년", { homelessBandId: 3, dependents: 0, accountBandId: 9, spouseAccountBand: "none" }],
+            ["신혼 2인 · 무주택 5년 · 통장 8년+배우자 2년+", { homelessBandId: 6, dependents: 1, accountBandId: 10, spouseAccountBand: "2yPlus" }],
+            ["3인(자녀 1) · 무주택 8년 · 통장 10년+배우자 2년+", { homelessBandId: 9, dependents: 2, accountBandId: 12, spouseAccountBand: "2yPlus" }],
+            ["4인(자녀 2) · 무주택 10년 · 통장 12년+배우자 2년+", { homelessBandId: 11, dependents: 3, accountBandId: 14, spouseAccountBand: "2yPlus" }],
+            ["5인(자녀 2·부모 1) · 무주택 15년+ · 통장 15년+", { homelessBandId: 16, dependents: 4, accountBandId: 17, spouseAccountBand: "2yPlus" }],
+          ] as const
+        ).map(([label, input]) => {
+          const r = housingScoreQuick(input);
+          return [
+            label,
+            `${r.homelessScore}점`,
+            `${r.dependentsCount}명 (${r.dependentsScore}점)`,
+            r.appliedSpouseBonus > 0
+              ? `${r.accountTotalScore}점 (${r.selfAccountScore}+${r.appliedSpouseBonus})`
+              : `${r.accountTotalScore}점`,
+            `${r.totalScore}점`,
+          ];
+        }),
+      },
+      after: [
+        "부양가족이 없는 1인 가구는 무주택 15년(32점)과 통장 15년(17점)을 모두 채워도 최고점이 54점입니다. 수도권 인기 단지 가점제 커트라인과 차이가 크다면 추첨제 물량(전용 85㎡ 초과 또는 비규제지역 중소형)을 함께 노리는 편이 현실적이에요.",
+      ],
+    },
+    {
+      title: "배우자 청약통장 합산 전·후 점수 변화 (최대 +3점 · 17점 상한)",
+      body: [
+        "본인 청약통장 가입기간에 배우자 통장 기간의 50%(1년 미만 +1점 · 1~2년 +2점 · 2년 이상 +3점)를 더했을 때의 최종 통장 점수입니다. 본인 점수가 15점 이상이면 합산 한도(17점)가 먼저 작동합니다.",
+      ],
+      table: {
+        caption: "민영주택 일반공급 가점제 기준 (최고 17점)",
+        head: ["본인 통장 가입기간", "배우자 없음", "배우자 1년 미만", "배우자 1~2년", "배우자 2년 이상"],
+        rows: [
+          { label: "5년 이상 ~ 6년 미만 (7점)", bandId: 7 },
+          { label: "10년 이상 ~ 11년 미만 (12점)", bandId: 12 },
+          { label: "13년 이상 ~ 14년 미만 (15점)", bandId: 15 },
+          { label: "14년 이상 ~ 15년 미만 (16점)", bandId: 16 },
+          { label: "15년 이상 (17점)", bandId: 17 },
+        ].map(({ label, bandId }) => [
+          label,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "none" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "under1y" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "1to2y" }).accountTotalScore}점`,
+          `${housingScoreQuick({ homelessBandId: 0, dependents: 1, accountBandId: bandId, spouseAccountBand: "2yPlus" }).accountTotalScore}점`,
+        ]),
+      },
+      after: [
+        "본인 통장이 12년 이하라면 배우자가 2년 이상 통장을 유지했을 때 +3점을 온전히 받아 청약 기간 3년을 앞당기는 효과가 있습니다. 당첨 후 계약 체결 전에 배우자 통장을 해지하면 부적격 처리되니 순위확인서 발급과 통장 유지를 꼭 챙기세요.",
       ],
     },
   ],

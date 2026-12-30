@@ -12,6 +12,11 @@ import VatCalculator from "./vat/Calculator";
 import LoanCalculator from "./loan/Calculator";
 import EarlyRepaymentCalculator from "./early-repayment/Calculator";
 import LoanLimitCalculator from "./loan-limit/Calculator";
+import AcquisitionTaxCalculator from "./acquisition-tax/Calculator";
+import RentConversionCalculator from "./rent-conversion/Calculator";
+import FuelCostCalculator from "./fuel-cost/Calculator";
+import QrCodeCalculator from "./qr-code/Calculator";
+import ImageCompressCalculator from "./image-compress/Calculator";
 import SavingsCalculator from "./savings/Calculator";
 import BrokerageCalculator from "./brokerage/Calculator";
 import AreaCalculator from "./area/Calculator";
@@ -27,6 +32,12 @@ import AnnualLeavePayCalculator from "./annual-leave-pay/Calculator";
 import OrdinaryWageCalculator from "./ordinary-wage/Calculator";
 import BusinessDaysCalculator from "./business-days/Calculator";
 import HolidaysCalculator from "./holidays/Calculator";
+import UnemploymentCalculator from "./unemployment/Calculator";
+import EarnedIncomeCreditCalculator from "./earned-income-credit/Calculator";
+import MedianIncomeCalculator from "./median-income/Calculator";
+import GlobalIncomeTaxCalculator from "./global-income-tax/Calculator";
+import HousingScoreCalculator from "./housing-score/Calculator";
+import ParentalLeaveCalculator from "./parental-leave/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -42,12 +53,17 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   loan: LoanCalculator,
   "early-repayment": EarlyRepaymentCalculator,
   "loan-limit": LoanLimitCalculator,
+  "acquisition-tax": AcquisitionTaxCalculator,
+  "rent-conversion": RentConversionCalculator,
+  "fuel-cost": FuelCostCalculator,
   savings: SavingsCalculator,
   brokerage: BrokerageCalculator,
   area: AreaCalculator,
   bmi: BmiCalculator,
   percent: PercentCalculator,
   "char-count": CharCountCalculator,
+  "qr-code": QrCodeCalculator,
+  "image-compress": ImageCompressCalculator,
   "year-end-tax": YearEndTaxCalculator,
   "card-deduction": CardDeductionCalculator,
   "rent-credit": RentCreditCalculator,
@@ -57,4 +73,10 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "ordinary-wage": OrdinaryWageCalculator,
   "business-days": BusinessDaysCalculator,
   holidays: HolidaysCalculator,
+  unemployment: UnemploymentCalculator,
+  "earned-income-credit": EarnedIncomeCreditCalculator,
+  "median-income": MedianIncomeCalculator,
+  "global-income-tax": GlobalIncomeTaxCalculator,
+  "housing-score": HousingScoreCalculator,
+  "parental-leave": ParentalLeaveCalculator,
 };
