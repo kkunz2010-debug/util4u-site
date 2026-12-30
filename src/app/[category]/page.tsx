@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ACTIVE_CATEGORIES, calcPath, calculatorsIn } from "@/calculators/registry";
+import { ACTIVE_CATEGORIES, calcPath, calculatorsIn, isThinCategory } from "@/calculators/registry";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { getCategory } from "@/content/categories";
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${cat.name} 계산기 모음`,
     description: cat.description,
     alternates: { canonical: `/${cat.slug}/` },
+    // 계산기가 적은 분야는 색인하지 않고 링크만 따라가게 한다 (registry.ts isThinCategory 참고)
+    ...(isThinCategory(cat.slug) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
