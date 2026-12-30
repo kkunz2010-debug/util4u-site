@@ -3,4 +3,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"housing-score","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"category","t":"d","k":"home","s":["about","contact","guide","privacy"]},"h":393280,"c":"$Q2"}]]
-0:{"b":"PkNNKutNDYrm_Us22d3rU","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"KXfLNwZS5CEW4Hxq5ClQJ","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

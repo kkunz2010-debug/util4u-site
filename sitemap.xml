@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://util4u.kr/</loc>
-<lastmod>2026-12-30</lastmod>
+<lastmod>2026-12-31</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/work/</loc>
@@ -35,6 +35,10 @@
 <url>
 <loc>https://util4u.kr/life/</loc>
 <lastmod>2026-12-13</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/living/</loc>
+<lastmod>2026-12-31</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tools/</loc>
@@ -175,6 +179,10 @@
 <url>
 <loc>https://util4u.kr/life/bmi/</loc>
 <lastmod>2026-12-13</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/living/unit-price/</loc>
+<lastmod>2026-12-31</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tools/percent/</loc>
