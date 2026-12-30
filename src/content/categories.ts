@@ -29,6 +29,8 @@ export const CATEGORIES: Category[] = [
     description: "공휴일·대체공휴일 제외 영업일, D-day와 며칠째, 100일·1000일 기념일, 만 나이와 다음 생일까지 계산하는 날짜 계산기." },
   { slug: "life", icon: "pulse", name: "건강·생활", 
     description: "키와 몸무게로 BMI와 정상 체중 범위를 확인하는 건강 계산기." },
+  { slug: "living", icon: "shoppingBag", name: "살림·쇼핑", 
+    description: "용량·묶음·배송비가 다른 상품의 100g·100ml·10m·1개당 단위가격을 비교하는 살림·쇼핑 계산기." },
   { slug: "tools", icon: "wrench", name: "도구·변환", 
     description: "이미지 용량 줄이기, QR코드 만들기, 퍼센트 계산, 글자 수·바이트 세기 등 설치 없이 브라우저에서 바로 쓰는 도구." },
   { slug: "fun", icon: "dice", name: "재미", 

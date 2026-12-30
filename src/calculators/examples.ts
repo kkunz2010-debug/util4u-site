@@ -22,6 +22,7 @@ import { medianBase100, medianThreshold } from "@/lib/calc/median-income";
 import { DEFAULT_GLOBAL_TAX_INPUT, globalIncomeTax } from "@/lib/calc/global-income-tax";
 import { housingScoreQuick } from "@/lib/calc/housing-score";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
+import { compareUnitPrices, formatTotalQty, formatUnitPrice } from "@/lib/calc/unit-price";
 
 export interface Example {
   title: string;
@@ -867,6 +868,70 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "본인 통장이 12년 이하라면 배우자가 2년 이상 통장을 유지했을 때 +3점을 온전히 받아 청약 기간 3년을 앞당기는 효과가 있습니다. 당첨 후 계약 체결 전에 배우자 통장을 해지하면 부적격 처리되니 순위확인서 발급과 통장 유지를 꼭 챙기세요.",
+      ],
+    },
+  ],
+  "unit-price": [
+    {
+      title: "배송비 하나 때문에 최저가 상품이 뒤바뀌는 경우",
+      body: [
+        "온라인 장보기에서 흔히 겪는 상황입니다. 상품가만 비교하면 500g 5,000원 상품이 100g당 1,000원으로 1kg 11,000원 상품(1,100원)보다 싸 보이지만, 배송비 3,000원을 더하는 순간 순위가 뒤집힙니다.",
+      ],
+      table: {
+        caption: "무게 기준 · 100g당 단위가격 비교 (배송비 제외 vs 포함)",
+        head: ["상품", "판매가", "배송비", "상품가만 100g당", "실결제 100g당"],
+        rows: (() => {
+          const cmp = compareUnitPrices({
+            dimension: "weight",
+            displayBase: 100,
+            items: [
+              { id: "a", name: "500g 소용량", price: 5_000, shipping: 3_000, amount: 500, unit: "g", packCount: 1 },
+              { id: "b", name: "1kg 대용량 (무료배송)", price: 11_000, shipping: 0, amount: 1, unit: "kg", packCount: 1 },
+              { id: "c", name: "500g × 2개 (배송비 1회)", price: 10_000, shipping: 3_000, amount: 500, unit: "g", packCount: 2 },
+            ],
+          });
+          return cmp.items.map((it) => [
+            it.name,
+            `${comma(it.price)}원`,
+            it.shipping > 0 ? `${comma(it.shipping)}원` : "무료",
+            formatUnitPrice(it.priceOnlyUnitExact),
+            `${formatUnitPrice(it.unitPriceExact)}${it.isBest ? " (최저가)" : ""}`,
+          ]);
+        })(),
+      },
+      after: [
+        "500g 상품을 2개 묶어 배송비를 한 번만 내더라도 실결제 100g당 1,300원이므로 무료배송 1kg 상품(1,100원)보다 비쌉니다. 온라인 쇼핑몰 화면에 적힌 단위가격은 배송비가 빠져 있으니 결제 직전 배송비·쿠폰을 꼭 함께 넣어 비교하세요.",
+      ],
+    },
+    {
+      title: "화장지는 ‘30롤’ 숫자보다 ‘총 길이(m)’와 10m당 단가를 보세요",
+      body: [
+        "두루마리 화장지는 같은 30롤 묶음이라도 롤당 길이가 25m·27m·30m로 제각각입니다. 산업통상자원부 「가격표시제 실시요령」 별표 2의 공식 표시단위인 10m 기준으로 비교한 예시입니다.",
+      ],
+      table: {
+        caption: "롤 화장지 · 10m당 단위가격 비교 (무료배송 기준)",
+        head: ["상품 구성", "판매가", "총 길이", "10m당 가격", "최저가 대비"],
+        rows: (() => {
+          const cmp = compareUnitPrices({
+            dimension: "length",
+            displayBase: 10,
+            items: [
+              { id: "a", name: "25m × 30롤", price: 15_500, amount: 25, unit: "m", packCount: 30 },
+              { id: "b", name: "27m × 30롤", price: 16_900, amount: 27, unit: "m", packCount: 30 },
+              { id: "c", name: "30m × 24롤", price: 13_900, amount: 30, unit: "m", packCount: 24 },
+            ],
+          });
+          return cmp.items.map((it) => [
+            it.name,
+            `${comma(it.price)}원`,
+            formatTotalQty(it.totalBaseQty, "length"),
+            formatUnitPrice(it.unitPriceExact),
+            it.isBest ? "최저가" : `+${it.diffPct.toFixed(1)}%`,
+          ]);
+        })(),
+      },
+      after: [
+        "24롤 묶음이 30롤 묶음보다 롤 수는 6개 적지만 롤당 길이가 30m로 길어 10m당 단가가 가장 저렴합니다. 다만 3겹·2겹 여부나 평량(두께)에 따라 체감 사용 기간이 달라지므로 같은 겹 수 제품끼리 비교하는 편이 정확해요.",
       ],
     },
   ],
