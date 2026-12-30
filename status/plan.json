@@ -52,8 +52,7 @@
       { "slug": "freelancer-income-tax", "guide": true, "name": "프리랜서 수입별 종합소득세" },
       { "slug": "parental-leave", "category": "work", "name": "육아휴직 급여" } ] },
     { "date": "2026-12-30", "items": [
-      { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" } ] },
-    { "date": "2027-01-15", "items": [
+      { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" },
       { "slug": "parental-leave-table", "guide": true, "name": "월급별 육아휴직 급여표" } ] },
     { "date": "2027-01-19", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
       { "slug": "unit-price", "category": "living", "name": "단위가격 비교" },
