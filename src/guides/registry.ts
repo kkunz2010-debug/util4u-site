@@ -3,6 +3,7 @@
  * 새 가이드: src/guides/<slug>.tsx 작성 → 여기 추가. 메뉴·검색·사이트맵·계산기 페이지에 자동 연결된다.
  */
 import { guide as acquisitionTaxTable } from "./acquisition-tax-table";
+import { guide as airconSizeGuide } from "./aircon-size-guide";
 import { guide as annualLeave } from "./annual-leave-timeline";
 import { guide as brokerage } from "./brokerage-fee-table";
 import { guide as carTaxTable } from "./car-tax-table";
@@ -24,7 +25,7 @@ import type { Guide } from "./types";
 import { guide as unemploymentTable } from "./unemployment-table";
 import { guide as holidayPay } from "./weekly-holiday-pay";
 
-export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable, earnedIncomeCreditTable, freelancerIncomeTax, parentalLeaveTable];
+export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable, earnedIncomeCreditTable, freelancerIncomeTax, parentalLeaveTable, airconSizeGuide];
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
