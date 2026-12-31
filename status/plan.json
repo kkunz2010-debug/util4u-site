@@ -55,9 +55,9 @@
       { "slug": "image-compress", "category": "tools", "name": "이미지 용량 줄이기" },
       { "slug": "parental-leave-table", "guide": true, "name": "월급별 육아휴직 급여표" } ] },
     { "date": "2026-12-31", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
-      { "slug": "unit-price", "category": "living", "name": "단위가격 비교" } ] },
+      { "slug": "unit-price", "category": "living", "name": "단위가격 비교" },
+      { "slug": "aircon-size", "category": "living", "name": "에어컨·제습기·공기청정기 평형" } ] },
     { "date": "2027-01-19", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
-      { "slug": "aircon-size", "category": "living", "name": "에어컨·제습기·공기청정기 평형" },
       { "slug": "aircon-size-guide", "guide": true, "name": "방 크기에 맞는 에어컨 고르는 법" } ] },
     { "date": "2027-01-26", "note": "쿠팡 링크 없이 공개, 설 준비", "items": [
       { "slug": "serving-size", "category": "living", "name": "고기·쌀 인분" },

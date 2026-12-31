@@ -39,6 +39,7 @@ import GlobalIncomeTaxCalculator from "./global-income-tax/Calculator";
 import HousingScoreCalculator from "./housing-score/Calculator";
 import ParentalLeaveCalculator from "./parental-leave/Calculator";
 import UnitPriceCalculator from "./unit-price/Calculator";
+import AirconSizeCalculator from "./aircon-size/Calculator";
 
 /** slug → 계산기 화면 컴포넌트 */
 export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
@@ -81,4 +82,5 @@ export const CALCULATOR_COMPONENTS: Record<string, ComponentType> = {
   "housing-score": HousingScoreCalculator,
   "parental-leave": ParentalLeaveCalculator,
   "unit-price": UnitPriceCalculator,
+  "aircon-size": AirconSizeCalculator,
 };

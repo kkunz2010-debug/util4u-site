@@ -23,6 +23,7 @@ import { DEFAULT_GLOBAL_TAX_INPUT, globalIncomeTax } from "@/lib/calc/global-inc
 import { housingScoreQuick } from "@/lib/calc/housing-score";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 import { compareUnitPrices, formatTotalQty, formatUnitPrice } from "@/lib/calc/unit-price";
+import { calculateApplianceSizing } from "@/lib/calc/aircon-size";
 
 export interface Example {
   title: string;
@@ -932,6 +933,82 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "24롤 묶음이 30롤 묶음보다 롤 수는 6개 적지만 롤당 길이가 30m로 길어 10m당 단가가 가장 저렴합니다. 다만 3겹·2겹 여부나 평량(두께)에 따라 체감 사용 기간이 달라지므로 같은 겹 수 제품끼리 비교하는 편이 정확해요.",
+      ],
+    },
+  ],
+  "aircon-size": [
+    {
+      title: "아파트 평형별(전용 59·74·84·102㎡) 3대 가전 적정 규격 비교",
+      body: [
+        "남향·일반 층 아파트 기준입니다. 거실 스탠드 에어컨은 공급면적의 절반(KS C 9306 123W/㎡), 제습기는 전용면적 전체(0.232L/㎡), 공기청정기는 거실 기준 면적의 1.3배(CA 인증 표준사용면적)로 산출했습니다.",
+      ],
+      table: {
+        caption: "일반 아파트 · 환경 보정 미적용 기준 (KS C 9306 · KS C 9317 · KACA)",
+        head: ["아파트 평형", "에어컨 (냉방능력)", "제습기 (1일 필요량)", "공기청정기 (거실 1대)"],
+        rows: (
+          [
+            ["24평 (전용 59㎡)", 59],
+            ["30평 (전용 74㎡)", 74],
+            ["34평 (전용 84㎡)", 84],
+            ["42평 (전용 102㎡)", 102],
+          ] as const
+        ).map(([label, exclusiveSqm]) => {
+          const r = calculateApplianceSizing({
+            spaceMode: "wholeHome",
+            areaBasis: "exclusive",
+            areaValue: exclusiveSqm,
+            areaUnit: "sqm",
+            housingType: "apartment",
+          });
+          return [
+            label,
+            `${r.aircon.rangeLabel} (${comma(r.aircon.coolingWatts)}W)`,
+            `${r.dehumidifier.rangeLabel} (${r.dehumidifier.requiredLiters}L)`,
+            `${r.purifier.rangeLabel} (${r.purifier.requiredSqm}㎡+)`,
+          ];
+        }),
+      },
+      after: [
+        "34평(전용 84㎡) 이상 아파트는 공기청정기 1대로 모든 방을 커버하기 어렵습니다. 거실에 20~25평형 1대를 두고 안방이나 아이 방에 10~12평형 1대를 추가 배치하는 편이 소음과 청정 속도 모두 유리해요.",
+      ],
+    },
+    {
+      title: "같은 34평(전용 84㎡)이라도 서향·최상층·단독주택이면 한 단계 올라갑니다",
+      body: [
+        "면적이 같아도 열 부하와 습기 유입 조건에 따라 필요한 용량이 크게 달라집니다. 일반 남향 아파트와 서향·최상층 아파트, 같은 전용면적의 단독주택을 나란히 비교했습니다.",
+      ],
+      table: {
+        caption: "전용 84㎡(약 25.4평) 기준 · 주거 형태 및 환경 조건별 비교",
+        head: ["주거·환경 조건", "에어컨", "제습기", "공기청정기"],
+        rows: (
+          [
+            ["일반 남향 아파트", "apartment", {}],
+            [
+              "서향 + 최상층 + 빨래건조·반려동물",
+              "apartment",
+              { strongSunlight: true, topOrHighCeiling: true, indoorLaundryOrDamp: true, petOrQuietPurifier: true },
+            ],
+            ["단독주택 · 구축 빌라", "house", {}],
+          ] as const
+        ).map(([label, housingType, options]) => {
+          const r = calculateApplianceSizing({
+            spaceMode: "wholeHome",
+            areaBasis: "exclusive",
+            areaValue: 84,
+            areaUnit: "sqm",
+            housingType,
+            options,
+          });
+          return [
+            label,
+            `${r.aircon.rangeLabel} (${comma(r.aircon.coolingWatts)}W)`,
+            `${r.dehumidifier.rangeLabel} (${r.dehumidifier.requiredLiters}L)`,
+            `${r.purifier.rangeLabel} (${r.purifier.multiplier}배)`,
+          ];
+        }),
+      },
+      after: [
+        "서향과 최상층 조건이 겹치면 냉방 부하가 25% 늘어나 17평형 대신 20~23평형 스탠드 에어컨이 필요해집니다. 여름철 한낮에 에어컨을 최대로 틀어도 덜 시원한 집은 대부분 환경 부하를 빼고 평형을 맞춘 경우이므로, 설치 전 채광과 단열 상태를 먼저 반영해 보세요.",
       ],
     },
   ],
