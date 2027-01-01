@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://util4u.kr/</loc>
-<lastmod>2027-01-01</lastmod>
+<lastmod>2027-01-02</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/work/</loc>
@@ -38,7 +38,7 @@
 </url>
 <url>
 <loc>https://util4u.kr/living/</loc>
-<lastmod>2027-01-01</lastmod>
+<lastmod>2027-01-02</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tools/</loc>
@@ -191,6 +191,10 @@
 <url>
 <loc>https://util4u.kr/living/serving-size/</loc>
 <lastmod>2027-01-01</lastmod>
+</url>
+<url>
+<loc>https://util4u.kr/living/appliance-electricity/</loc>
+<lastmod>2027-01-02</lastmod>
 </url>
 <url>
 <loc>https://util4u.kr/tools/percent/</loc>
