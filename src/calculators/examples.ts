@@ -25,6 +25,7 @@ import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc
 import { compareUnitPrices, formatTotalQty, formatUnitPrice } from "@/lib/calc/unit-price";
 import { calculateApplianceSizing } from "@/lib/calc/aircon-size";
 import { calculateMeatServing, calculateRiceBagDuration, calculateRiceServing, formatWeight } from "@/lib/calc/serving-size";
+import { calculateMonthlyBill, calculateSingleAppliance } from "@/lib/calc/appliance-electricity";
 
 export interface Example {
   title: string;
@@ -1090,6 +1091,72 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "1인 가구가 20kg 쌀을 사면 평균 4개월 넘게 먹게 되어 도정 후 60일을 훌쩍 넘깁니다. 1~2인 가구는 4kg~10kg 소포장을 자주 구매하고, 여름철에는 지퍼백이나 페트병에 나눠 냉장 보관하는 편이 밥맛을 지키는 데 유리해요.",
+      ],
+    },
+  ],
+  "appliance-electricity": [
+    {
+      title: "같은 가전(스탠드 에어컨 · 전기히터)도 기존 사용량에 따라 추가 요금이 2배 이상 벌어집니다",
+      body: [
+        "인버터 스탠드 에어컨(평균 900W, 하루 8시간·30일 = 216kWh, 하계)과 전기히터(1,500W, 하루 4시간·30일 = 180kWh, 동계)를 주택용 저압 가구에 추가했을 때의 실질 증가 요금입니다. 기존 사용량이 높아 누진 구간이 3단계로 넘어가면 기본요금 인상(+5,700원)까지 겹쳐 부담이 크게 커집니다.",
+      ],
+      table: {
+        caption: "주택용 저압 · 복지할인 미적용 · 부가가치세(10%) 및 전력산업기반기금(2.7%) 포함",
+        head: ["기존 월 사용량", "스탠드 에어컨 (+216kWh·하계)", "에어컨 구간 변화", "전기히터 (+180kWh·동계)", "히터 구간 변화"],
+        rows: [150, 250, 350, 450].map((baseKwh) => {
+          const ac = calculateSingleAppliance({
+            watts: 900,
+            hoursPerDay: 8,
+            daysPerMonth: 30,
+            baseKwh,
+            voltage: "low",
+            season: "summer",
+          });
+          const heater = calculateSingleAppliance({
+            watts: 1_500,
+            hoursPerDay: 4,
+            daysPerMonth: 30,
+            baseKwh,
+            voltage: "low",
+            season: "winter",
+          });
+          return [
+            `${comma(baseKwh)}kWh`,
+            `+${comma(ac.addedMonthlyCost)}원`,
+            `${ac.baseBill.tierLabel} → ${ac.combinedBill.tierLabel}`,
+            `+${comma(heater.addedMonthlyCost)}원`,
+            `${heater.baseBill.tierLabel} → ${heater.combinedBill.tierLabel}`,
+          ];
+        }),
+      },
+      after: [
+        "동계(12~2월)는 하계와 달리 누진 구간 완화(300·450kWh)가 없고 200·400kWh 기준이 그대로 적용됩니다. 기존 250~350kWh를 쓰는 가구가 전기히터를 매일 4시간씩 켜면 바로 3단계에 진입해 월 6만 원 안팎의 추가 요금이 나오므로, 난방비 절감용으로 전열기기를 고를 때 누진 구간을 먼저 확인하세요.",
+      ],
+    },
+    {
+      title: "주택용 저압(단독·빌라) vs 고압(아파트) · 하계 누진 완화 요금 차이",
+      body: [
+        "같은 전력량을 사용해도 계약 종별과 계절에 따라 고지서 금액이 크게 달라집니다. 2027년 1분기 한전 요금표(기후환경요금 9원 · 연료비조정단가 +5원 · 부가세 10% · 전력기금 2.7%)로 주요 사용량별 청구금액을 비교했습니다.",
+      ],
+      table: {
+        caption: "2027년 1분기 한국전력 주택용 전기요금 기준 (복지할인 없음 · TV수신료 별도)",
+        head: ["월 사용량", "저압 (기타·동계)", "저압 (하계 7~8월)", "고압 (기타·동계)", "고압 (하계 7~8월)"],
+        rows: [200, 300, 400, 500, 700].map((kwh) => {
+          const lo = calculateMonthlyBill({ kwh, voltage: "low", season: "other" });
+          const ls = calculateMonthlyBill({ kwh, voltage: "low", season: "summer" });
+          const ho = calculateMonthlyBill({ kwh, voltage: "high", season: "other" });
+          const hs = calculateMonthlyBill({ kwh, voltage: "high", season: "summer" });
+          return [
+            `${comma(kwh)}kWh`,
+            `${comma(lo.totalBill)}원`,
+            `${comma(ls.totalBill)}원`,
+            `${comma(ho.totalBill)}원`,
+            `${comma(hs.totalBill)}원`,
+          ];
+        }),
+      },
+      after: [
+        "월 500kWh를 쓰는 가구라면 하계(7~8월) 누진 완화로 저압 기준 기타계절 대비 약 2만 2천 원 이상 줄어들고, 같은 조건의 아파트(고압)는 단독·빌라(저압)보다 약 2만 1천 원 이상 저렴합니다. 5인 이상 대가족·다자녀·출산가구라면 복지할인(30%, 월 최대 16,000원)까지 꼭 챙기세요.",
       ],
     },
   ],

@@ -60,7 +60,7 @@
     { "date": "2027-01-01", "note": "쿠팡 링크 없이 공개, 쿠팡제휴_구상안.md 참고", "items": [
       { "slug": "aircon-size-guide", "guide": true, "name": "방 크기에 맞는 에어컨 고르는 법" },
       { "slug": "serving-size", "category": "living", "name": "고기·쌀 인분" } ] },
-    { "date": "2027-01-26", "note": "쿠팡 링크 없이 공개, 설 준비", "items": [
+    { "date": "2027-01-02", "note": "쿠팡 링크 없이 공개, 설 준비", "items": [
       { "slug": "appliance-electricity", "category": "living", "name": "가전 전기요금" },
       { "slug": "holiday-meat-guide", "guide": true, "name": "명절 고기, 인원수별로 얼마나 살까" } ] }
   ],

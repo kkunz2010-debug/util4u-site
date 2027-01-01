@@ -47,6 +47,7 @@ import { meta as parentalLeave } from "./parental-leave/meta";
 import { meta as unitPrice } from "./unit-price/meta";
 import { meta as airconSize } from "./aircon-size/meta";
 import { meta as servingSize } from "./serving-size/meta";
+import { meta as applianceElectricity } from "./appliance-electricity/meta";
 import { CATEGORIES } from "@/content/categories";
 import type { CalculatorMeta } from "./types";
 
@@ -60,7 +61,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   earnedIncomeCredit, medianIncome,
   brokerage, acquisitionTax, rentConversion, housingScore, area,
   dday, koreanAge, bmi,
-  unitPrice, airconSize, servingSize,
+  unitPrice, airconSize, servingSize, applianceElectricity,
   percent, charCount, qrCode, imageCompress,
 ];
 
