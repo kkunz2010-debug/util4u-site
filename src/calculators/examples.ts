@@ -24,6 +24,7 @@ import { housingScoreQuick } from "@/lib/calc/housing-score";
 import { addBusinessDays, civilDeadline, monthBusinessSummary } from "@/lib/calc/business-days";
 import { compareUnitPrices, formatTotalQty, formatUnitPrice } from "@/lib/calc/unit-price";
 import { calculateApplianceSizing } from "@/lib/calc/aircon-size";
+import { calculateMeatServing, calculateRiceBagDuration, calculateRiceServing, formatWeight } from "@/lib/calc/serving-size";
 
 export interface Example {
   title: string;
@@ -1009,6 +1010,86 @@ export const EXAMPLES: Record<string, Example[]> = {
       },
       after: [
         "서향과 최상층 조건이 겹치면 냉방 부하가 25% 늘어나 17평형 대신 20~23평형 스탠드 에어컨이 필요해집니다. 여름철 한낮에 에어컨을 최대로 틀어도 덜 시원한 집은 대부분 환경 부하를 빼고 평형을 맞춘 경우이므로, 설치 전 채광과 단열 상태를 먼저 반영해 보세요.",
+      ],
+    },
+  ],
+  "serving-size": [
+    {
+      title: "성인 4명 기준 고기 종류별 구매량과 조리 후 실중량 비교",
+      body: [
+        "같은 4명이라도 어떤 요리를 하느냐에 따라 사야 할 생고기 무게가 2배 이상 차이 납니다. 뼈와 지방 손질이 큰 갈비찜과 삶으면 수축하는 수육은 생고기 기준으로 넉넉히 준비해야 합니다.",
+      ],
+      table: {
+        caption: "성인 4명 · 보통 식사량 · 곁들임 미반영 기준 (정육 1근 = 600g)",
+        head: ["요리 · 고기 종류", "1인 기준", "4명 구매량", "정육 근 환산", "조리·손질 후"],
+        rows: (
+          [
+            ["삼겹살·목살 구이", "porkBelly"],
+            ["소고기 구이", "beefGrill"],
+            ["갈비·갈비찜 (뼈 포함)", "galbi"],
+            ["수육·보쌈", "suyuk"],
+            ["불고기·제육볶음", "bulgogi"],
+            ["샤브샤브·전골", "shabu"],
+          ] as const
+        ).map(([label, meatType]) => {
+          const r = calculateMeatServing({ meatType, adults: 4, children: 0, appetite: "normal" });
+          return [
+            label,
+            `${r.perAdultGrams}g`,
+            `${formatWeight(r.totalGrams)} (${comma(r.totalGrams)}g)`,
+            `${r.geun}근`,
+            `약 ${comma(r.cookedGrams)}g (${r.cookedYieldPct}%)`,
+          ];
+        }),
+      },
+      after: [
+        "삼겹살 1kg을 구우면 기름과 수분이 빠져 약 720g이 되고, 수육 1.2kg을 삶으면 약 860g으로 줄어듭니다. 명절 갈비찜이나 캠핑처럼 오래 먹는 자리는 식사량을 '넉넉히(×1.25)'로 올려 1근 반~2근 이상 여유 있게 준비하세요.",
+      ],
+    },
+    {
+      title: "가구 인원별 쌀 10kg·20kg 소비 기간과 한 번에 짓는 쌀 계량",
+      body: [
+        "식약처 1회 섭취참고량(밥 210g = 생쌀 90g)과 통계청 양곡소비량조사(1인 하루 평균 147.7g)를 적용해 가구 규모별 적정 쌀 포대 크기와 1끼 밥 짓기 계량을 비교했습니다.",
+      ],
+      table: {
+        caption: "1끼 표준 백미(생쌀 90g) · 통계청 1인 일평균(147.7g) 소비 기간 기준",
+        head: ["가구 구성", "1끼 생쌀 (종이컵)", "10kg 소비", "20kg 소비", "신선 권장 포대"],
+        rows: (
+          [
+            ["1인 가구", 1, 0],
+            ["2인 부부", 2, 0],
+            ["4인 가족 (성인 2·아이 2)", 2, 2],
+            ["4인 성인 가구", 4, 0],
+          ] as const
+        ).map(([label, adults, children]) => {
+          const meal = calculateRiceServing({ adults, children, portion: "standard", cookMode: "whiteElectric" });
+          const b10 = calculateRiceBagDuration({
+            bagKg: 10,
+            adults,
+            children,
+            useKostatAverage: true,
+            mealsPerDay: 1.5,
+            portion: "standard",
+          });
+          const b20 = calculateRiceBagDuration({
+            bagKg: 20,
+            adults,
+            children,
+            useKostatAverage: true,
+            mealsPerDay: 1.5,
+            portion: "standard",
+          });
+          return [
+            label,
+            `${comma(meal.rawRiceGrams)}g (${meal.riceCups}컵)`,
+            `약 ${Math.round(b10.days)}일`,
+            `약 ${Math.round(b20.days)}일`,
+            `${b10.recommendedBagKg}kg 이하`,
+          ];
+        }),
+      },
+      after: [
+        "1인 가구가 20kg 쌀을 사면 평균 4개월 넘게 먹게 되어 도정 후 60일을 훌쩍 넘깁니다. 1~2인 가구는 4kg~10kg 소포장을 자주 구매하고, 여름철에는 지퍼백이나 페트병에 나눠 냉장 보관하는 편이 밥맛을 지키는 데 유리해요.",
       ],
     },
   ],
