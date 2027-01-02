@@ -12,6 +12,7 @@ import { guide as earnedIncomeCreditTable } from "./earned-income-credit-table";
 import { guide as freelancerIncomeTax } from "./freelancer-income-tax";
 import { guide as freelancer } from "./freelancer-withholding-2027";
 import { guide as fuelVsEv } from "./fuel-vs-ev";
+import { guide as holidayMeatGuide } from "./holiday-meat-guide";
 import { guide as leavePlanner } from "./leave-planner-2027";
 import { guide as loanLimitBySalary } from "./loan-limit-by-salary";
 import { guide as loan } from "./loan-repayment-compare";
@@ -25,7 +26,7 @@ import type { Guide } from "./types";
 import { guide as unemploymentTable } from "./unemployment-table";
 import { guide as holidayPay } from "./weekly-holiday-pay";
 
-export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable, earnedIncomeCreditTable, freelancerIncomeTax, parentalLeaveTable, airconSizeGuide];
+export const GUIDES: Guide[] = [leavePlanner, carTaxTable, dualIncome, salaryTable, freelancer, insurance, severance, holidayPay, annualLeave, minimumWage, loan, savings, brokerage, loanLimitBySalary, acquisitionTaxTable, fuelVsEv, unemploymentTable, earnedIncomeCreditTable, freelancerIncomeTax, parentalLeaveTable, airconSizeGuide, holidayMeatGuide];
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
